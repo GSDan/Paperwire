@@ -1,67 +1,226 @@
 @using System.Reflection
+@implements IAsyncDisposable
 @inject IClientUiExtensions UiExtensions
+@inject IJSRuntime Js
 
 <MudThemeProvider @ref="_themeProvider" Theme="_theme" @bind-IsDarkMode="_isDarkMode" />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<ProvisioningGuard>
-    <Router AppAssembly="@typeof(App).Assembly" AdditionalAssemblies="AdditionalAssemblies" NotFoundPage="typeof(Pages.NotFound)">
-        <Found Context="routeData">
-            @* Pages require a signed-in user unless marked [AllowAnonymous] (Pages/_Imports.razor). *@
-            <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
-                <Authorizing>
-                    <MudText Class="pa-4" Color="Color.Secondary">Loading…</MudText>
-                </Authorizing>
-                <NotAuthorized>
-                    @if (context.User.Identity?.IsAuthenticated != true)
-                    {
-                        @if (routeData.PageType == typeof(Pages.Home) && UiExtensions.AnonymousHomeOverride is { } anonymousHome)
-                        {
-                            <DynamicComponent Type="anonymousHome" />
-                        }
-                        else
-                        {
-                            <RedirectToLogin />
-                        }
-                    }
-                    else
-                    {
-                        <MudContainer MaxWidth="MaxWidth.Small" Class="my-8">
-                            <MudAlert Severity="Severity.Warning" role="alert">
-                                <MudText Typo="Typo.h6" HtmlTag="h1">Not allowed</MudText>
-                                You don't have permission to view this page. <MudLink Href="/">Back to the dashboard</MudLink>
-                            </MudAlert>
-                        </MudContainer>
-                    }
-                </NotAuthorized>
-            </AuthorizeRouteView>
-            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
-        </Found>
-    </Router>
-</ProvisioningGuard>
+<CascadingValue Name="IsDarkMode" Value="_isDarkMode">
+    <CascadingValue Name="ToggleTheme" Value="_toggleThemeCallback">
+        <ProvisioningGuard>
+            <Router AppAssembly="@typeof(App).Assembly" AdditionalAssemblies="AdditionalAssemblies" NotFoundPage="typeof(Pages.NotFound)">
+                <Found Context="routeData">
+                    @* Pages require a signed-in user unless marked [AllowAnonymous] (Pages/_Imports.razor). *@
+                    <AuthorizeRouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)">
+                        <Authorizing>
+                            <MudText Class="pa-4 ei-muted">Loading…</MudText>
+                        </Authorizing>
+                        <NotAuthorized>
+                            @if (context.User.Identity?.IsAuthenticated != true)
+                            {
+                                @if (routeData.PageType == typeof(Pages.Home) && UiExtensions.AnonymousHomeOverride is { } anonymousHome)
+                                {
+                                    <DynamicComponent Type="anonymousHome" />
+                                }
+                                else
+                                {
+                                    <RedirectToLogin />
+                                }
+                            }
+                            else
+                            {
+                                <MudContainer MaxWidth="MaxWidth.Small" Class="my-8 px-4">
+                                    <div class="ei-alert-ochre" role="alert">
+                                        <div>
+                                            <h1 class="ei-serif mb-1" style="font-size: 1.25rem; font-weight: 700;">Not allowed</h1>
+                                            <p class="ma-0">
+                                                You don't have permission to view this page.
+                                                <a href="/" class="ei-alert-link">Back to the dashboard</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </MudContainer>
+                            }
+                        </NotAuthorized>
+                    </AuthorizeRouteView>
+                    <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+                </Found>
+            </Router>
+        </ProvisioningGuard>
+    </CascadingValue>
+</CascadingValue>
 
 @code {
     [Parameter] public IEnumerable<Assembly>? AdditionalAssemblies { get; set; }
 
+    private static readonly string[] SansFont = ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"];
+    private static readonly string[] SerifFont = ["Georgia", "Iowan Old Style", "Palatino Linotype", "Palatino", "serif"];
+
     private MudThemeProvider _themeProvider = default!;
+    private IJSObjectReference? _themeModule;
+    private EventCallback _toggleThemeCallback;
+    private bool _isDarkMode;
+
     private readonly MudTheme _theme = new()
     {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#C2410C",
+            PrimaryDarken = "#9A3412",
+            PrimaryLighten = "#FFF1EB",
+            PrimaryContrastText = "#FFFFFF",
+            Secondary = "#78716C",
+            SecondaryContrastText = "#FFFFFF",
+            Background = "#FAF8F4",
+            BackgroundGray = "#F3EFE6",
+            Surface = "#FFFFFF",
+            AppbarBackground = "#FFFFFF",
+            AppbarText = "#1C1917",
+            DrawerBackground = "#FFFFFF",
+            DrawerText = "#1C1917",
+            DrawerIcon = "#78716C",
+            TextPrimary = "#1C1917",
+            TextSecondary = "#78716C",
+            TextDisabled = "#A8A29E",
+            ActionDefault = "#78716C",
+            ActionDisabled = "#A8A29E",
+            ActionDisabledBackground = "#F3EFE6",
+            Divider = "#E7E2D8",
+            DividerLight = "#E7E2D8",
+            LinesDefault = "#E7E2D8",
+            LinesInputs = "#D6CFC2",
+            TableLines = "#E7E2D8",
+            TableStriped = "#F7F4ED",
+            TableHover = "#F7F4ED",
+            Success = "#15803D",
+            SuccessContrastText = "#FFFFFF",
+            Warning = "#B45309",
+            WarningContrastText = "#FFFFFF",
+            Error = "#B91C1C",
+            ErrorContrastText = "#FFFFFF",
+            Info = "#475569",
+            InfoContrastText = "#FFFFFF",
+            OverlayDark = "rgba(28, 25, 23, 0.45)",
+            OverlayLight = "rgba(28, 25, 23, 0.45)",
+            Dark = "#1C1917",
+        },
+        PaletteDark = new PaletteDark
+        {
+            Primary = "#EA580C",
+            PrimaryDarken = "#C2410C",
+            PrimaryLighten = "#F97316",
+            PrimaryContrastText = "#FFFFFF",
+            Secondary = "#A8A29E",
+            SecondaryContrastText = "#151311",
+            Background = "#151311",
+            BackgroundGray = "#1A1714",
+            Surface = "#1E1B18",
+            AppbarBackground = "#1E1B18",
+            AppbarText = "#F5F2EB",
+            DrawerBackground = "#1E1B18",
+            DrawerText = "#F5F2EB",
+            DrawerIcon = "#A8A29E",
+            TextPrimary = "#F5F2EB",
+            TextSecondary = "#A8A29E",
+            TextDisabled = "#78716C",
+            ActionDefault = "#A8A29E",
+            ActionDisabled = "#78716C",
+            ActionDisabledBackground = "#25211D",
+            Divider = "#332E29",
+            DividerLight = "#332E29",
+            LinesDefault = "#332E29",
+            LinesInputs = "#463F38",
+            TableLines = "#332E29",
+            TableStriped = "#25211D",
+            TableHover = "#25211D",
+            Success = "#4ADE80",
+            SuccessContrastText = "#112A1C",
+            Warning = "#FBBF24",
+            WarningContrastText = "#2E2210",
+            Error = "#F87171",
+            ErrorContrastText = "#321616",
+            Info = "#CBD5E1",
+            InfoContrastText = "#1E1B18",
+            OverlayDark = "rgba(0, 0, 0, 0.65)",
+            OverlayLight = "rgba(0, 0, 0, 0.65)",
+            Dark = "#F5F2EB",
+        },
         Typography = new Typography
         {
             // System fonts: the app is self-hosted and shouldn't fetch fonts from a CDN.
-            Default = new DefaultTypography { FontFamily = ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
+            Default = new DefaultTypography { FontFamily = SansFont },
+            H1 = new H1Typography { FontFamily = SerifFont, FontWeight = "700" },
+            H2 = new H2Typography { FontFamily = SerifFont, FontWeight = "700" },
+            H3 = new H3Typography { FontFamily = SerifFont, FontWeight = "700" },
+            H4 = new H4Typography { FontFamily = SerifFont, FontWeight = "700" },
+            H5 = new H5Typography { FontFamily = SerifFont, FontWeight = "700" },
+            H6 = new H6Typography { FontFamily = SerifFont, FontWeight = "700" },
+            Button = new ButtonTypography { FontFamily = SansFont, TextTransform = "none", FontWeight = "600" },
+            Body1 = new Body1Typography { FontFamily = SansFont },
+            Body2 = new Body2Typography { FontFamily = SansFont },
+            Subtitle1 = new Subtitle1Typography { FontFamily = SansFont },
+            Subtitle2 = new Subtitle2Typography { FontFamily = SansFont },
+        },
+        LayoutProperties = new LayoutProperties
+        {
+            DefaultBorderRadius = "8px",
+            AppbarHeight = "56px",
         },
     };
-    private bool _isDarkMode;
+
+    protected override void OnInitialized() =>
+        _toggleThemeCallback = EventCallback.Factory.Create(this, ToggleThemeAsync);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            _themeModule = await Js.InvokeAsync<IJSObjectReference>(
+                "import", "./_content/RssToInstapaper.Client.Core/js/editorialTheme.js");
+            _isDarkMode = await _themeModule.InvokeAsync<bool>("initTheme");
+        }
+        catch (JSException)
         {
             _isDarkMode = await _themeProvider.GetSystemDarkModeAsync();
-            StateHasChanged();
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task ToggleThemeAsync()
+    {
+        _isDarkMode = !_isDarkMode;
+        try
+        {
+            _themeModule ??= await Js.InvokeAsync<IJSObjectReference>(
+                "import", "./_content/RssToInstapaper.Client.Core/js/editorialTheme.js");
+            await _themeModule.InvokeVoidAsync("applyTheme", _isDarkMode, true);
+        }
+        catch (JSException)
+        {
+            // Keep MudThemeProvider state synchronized even when localStorage/JS is unavailable.
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_themeModule is not null)
+        {
+            try
+            {
+                await _themeModule.DisposeAsync();
+            }
+            catch (Exception ex) when (ex is JSException or ObjectDisposedException)
+            {
+            }
         }
     }
 }

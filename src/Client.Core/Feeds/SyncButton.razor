@@ -1,6 +1,12 @@
-<MudIconButton Icon="@Icon" Color="Color.Info" Size="Size.Medium" Class="@(State == FeedSyncState.Syncing ? "spin" : null)"
-               title="@Title" aria-label="@Title"
-               Disabled="@(Disabled || State != FeedSyncState.Idle || Busy)" OnClick="OnClick" />
+<button type="button"
+        class="ei-btn-outline ei-icon-btn ei-touch d-inline-flex align-center justify-center"
+        title="@Title"
+        aria-label="@Title"
+        aria-busy="@(State == FeedSyncState.Syncing || Busy ? "true" : null)"
+        disabled="@(Disabled || State != FeedSyncState.Idle || Busy)"
+        @onclick="OnClick">
+    <MudIcon Icon="@Icon" Size="Size.Small" Class="@(State == FeedSyncState.Syncing ? "spin" : null)" />
+</button>
 
 @code {
     [Parameter] public FeedSyncState State { get; set; }

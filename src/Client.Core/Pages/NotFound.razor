@@ -2,5 +2,12 @@
 @layout MainLayout
 @attribute [AllowAnonymous]
 
-<MudText Typo="Typo.h5" HtmlTag="h1" Class="mb-2">Not Found</MudText>
-<MudText>Sorry, the content you are looking for does not exist.</MudText>
+<PageTitle>Not Found - RSS to Instapaper</PageTitle>
+
+<MudCard Elevation="0" Class="ei-card mx-auto mt-4" Style="width: 100%; max-width: 32rem">
+    <MudCardContent Class="pa-5 pa-sm-6" Style="text-align: center">
+        <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-2">Not Found</MudText>
+        <MudText Typo="Typo.body2" Class="mb-4" Style="color: var(--ei-ink-muted)">Sorry, the content you are looking for does not exist.</MudText>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch" Href="/">Back to Dashboard</MudButton>
+    </MudCardContent>
+</MudCard>

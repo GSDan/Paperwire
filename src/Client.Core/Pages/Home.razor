@@ -13,53 +13,62 @@
 
 @if (_loadFailed)
 {
-    <MudAlert Severity="Severity.Error" role="alert">
-        Could not load your feeds.
-        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Inherit" OnClick="LoadAsync">Retry</MudButton>
-    </MudAlert>
+    <div class="ei-alert-crimson px-4 py-3 d-flex flex-wrap align-center justify-space-between gap-2" role="alert">
+        <span>Could not load your feeds.</span>
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" Class="ei-btn-outline ei-touch" OnClick="LoadAsync">Retry</MudButton>
+    </div>
 }
 else if (_feeds is null)
 {
-    <MudText Color="Color.Secondary">Loading…</MudText>
+    <p style="color: var(--ei-ink-muted); font-size: 0.875rem;">Loading…</p>
 }
 else if (_feeds.Count == 0)
 {
-    <MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">Dashboard</MudText>
-    <div class="d-flex flex-column align-center justify-center text-center" style="min-height: 50vh">
+    <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-4">Dashboard</MudText>
+    <div class="ei-card ei-empty-state">
+        <div class="ei-empty-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                <path d="M9 11a3 3 0 0 1 3 3" />
+                <path d="M9 8a6 6 0 0 1 6 6" />
+            </svg>
+        </div>
         @if (CanAddFeeds)
         {
-            <MudText Color="Color.Secondary" Class="mb-3">You aren't following any feeds yet.</MudText>
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" StartIcon="@Icons.Material.Filled.Add"
+            <p class="ma-0" style="color: var(--ei-ink-muted); font-size: 0.875rem; max-width: 24rem;">You aren't following any feeds yet.</p>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="ei-btn-primary ei-touch mt-1"
+                       StartIcon="@Icons.Material.Filled.Add"
                        Disabled="AtActiveFeedLimit" OnClick="() => _showAdd = true">Add your first feed</MudButton>
             @if (FeedLimits?.MaxActiveFeeds is not null && UiExtensions.DashboardLimitNotice is { } emptyLimitNotice)
             {
-                <div class="mt-4">
+                <div class="mt-2">
                     <DynamicComponent Type="emptyLimitNotice" />
                 </div>
             }
         }
         else
         {
-            <MudText Color="Color.Secondary" Class="mb-3">Connect your Instapaper account to start adding feeds.</MudText>
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="settings">Open settings</MudButton>
+            <p class="ma-0" style="color: var(--ei-ink-muted); font-size: 0.875rem; max-width: 24rem;">Connect your Instapaper account to start adding feeds.</p>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="ei-btn-primary ei-touch mt-1" Href="settings">Open settings</MudButton>
         }
     </div>
 }
 else
 {
-    <div class="d-flex flex-wrap justify-space-between align-center gap-2 mb-4">
+    <div class="d-flex flex-wrap justify-space-between align-center gap-3 mb-4">
         <div class="d-flex flex-wrap align-center gap-2">
-            <MudText Typo="Typo.h4" HtmlTag="h1">Dashboard</MudText>
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif">Dashboard</MudText>
             @if (FeedLimits?.MaxActiveFeeds is { } maxActive)
             {
-                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="@(AtActiveFeedLimit ? Color.Warning : Color.Default)">
+                <span class="@($"ei-pill {(AtActiveFeedLimit ? "ei-pill-ochre" : "ei-pill-outline")}")">
                     @ActiveFeedCount / @maxActive active @(maxActive == 1 ? "feed" : "feeds")
-                </MudChip>
+                </span>
             }
         </div>
         @if (CanAddFeeds)
         {
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add"
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="ei-btn-primary ei-touch"
+                       StartIcon="@Icons.Material.Filled.Add"
                        Disabled="AtActiveFeedLimit" OnClick="() => _showAdd = true">Add feed</MudButton>
         }
     </div>
@@ -73,8 +82,8 @@ else
         @foreach (var feed in _feeds)
         {
             var hasImage = IsHttp(feed.ImageUrl) && !_brokenImages.Contains(feed.Id);
-            <MudItem xs="12" lg="6" @key="feed.Id">
-                <MudCard Elevation="1" Class="@($"article-card feed-card{(feed.IsPaused ? " feed-card-paused" : "")}")" Style="height: 100%" @onclick="() => Open(feed.Id)">
+            <MudItem xs="12" md="6" @key="feed.Id">
+                <MudCard Elevation="0" Class="@($"ei-card article-card feed-card{(feed.IsPaused ? " feed-card-paused" : "")}")" Style="height: 100%" @onclick="() => Open(feed.Id)">
                     @if (hasImage)
                     {
                         var brokenId = feed.Id;
@@ -87,25 +96,29 @@ else
                         <div class="d-flex align-center gap-2 min-w-0">
                             @if (!hasImage)
                             {
-                                <FeedFavicon FeedId="feed.Id" />
+                                <FeedFavicon FeedId="feed.Id" Size="20" />
                             }
-                            <MudText Typo="Typo.h6" HtmlTag="h2" Class="article-card-title min-w-0">
+                            <MudText Typo="Typo.h6" HtmlTag="h2" Class="ei-serif article-card-title min-w-0">
                                 <a href="feeds/@feed.Id" class="article-title-link" @onclick:stopPropagation>@feed.Title</a>
                             </MudText>
                         </div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="wrap-anywhere">@FeedUrlMask.Mask(feed.FeedUrl)</MudText>
-                        <MudText Typo="Typo.body2">
-                            @feed.PushedArticlesCount of @feed.TotalArticlesTracked articles synced
-                            <br />Last poll: @if (feed.LastPolledUtc is { } polled) { <RelativeTimeText Utc="polled" /> } else { <text>not yet</text> }
-                            <br />Next poll:
-                            @if (feed.IsPaused) { <text>paused</text> }
-                            else if (feed.SyncState == FeedSyncState.Syncing) { <text>syncing now</text> }
-                            else if (feed.SyncState == FeedSyncState.Scheduled) { <text>in a few seconds</text> }
-                            else { <RelativeTimeText Utc="feed.NextPollUtc" /> }
-                        </MudText>
+                        <div class="ei-mono wrap-anywhere" style="font-size: 0.75rem; color: var(--ei-ink-muted);">@FeedUrlMask.Mask(feed.FeedUrl)</div>
+                        <div style="font-size: 0.8125rem; line-height: 1.5; color: var(--ei-ink);">
+                            <span>@feed.PushedArticlesCount of @feed.TotalArticlesTracked articles synced</span>
+                            <br />
+                            <span style="color: var(--ei-ink-muted);">
+                                Last poll: @if (feed.LastPolledUtc is { } polled) { <RelativeTimeText Utc="polled" /> } else { <text>not yet</text> }
+                                <span aria-hidden="true"> &middot; </span>
+                                Next poll:
+                                @if (feed.IsPaused) { <text>paused</text> }
+                                else if (feed.SyncState == FeedSyncState.Syncing) { <text>syncing now</text> }
+                                else if (feed.SyncState == FeedSyncState.Scheduled) { <text>in a few seconds</text> }
+                                else { <RelativeTimeText Utc="feed.NextPollUtc" /> }
+                            </span>
+                        </div>
                         @if (feed.LastErrorMessage is { } error)
                         {
-                            <MudText Typo="Typo.body2" Color="Color.Error" Class="wrap-anywhere">@error</MudText>
+                            <p class="ma-0 wrap-anywhere" style="@ErrorTextStyle(feed)">@error</p>
                         }
                         @if (UiExtensions.FeedCardStatusExtra is { } cardExtra)
                         {
@@ -115,14 +128,7 @@ else
                         }
                     </div>
                     <div class="article-card-status" @onclick:stopPropagation>
-                        @if (feed.IsPaused)
-                        {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Paused</MudChip>
-                        }
-                        else
-                        {
-                            <MudChip T="string" Size="Size.Small" Color="@HealthColor(feed.HealthStatus)" Variant="Variant.Filled">@feed.HealthStatus</MudChip>
-                        }
+                        <span class="@StatusPillClass(feed)">@StatusLabel(feed)</span>
                         @if (FeedLimits?.AllowManualSync != false)
                         {
                             var syncDisabledReason = ManualSyncDisabledReason(feed);
@@ -292,10 +298,20 @@ else
         StartRefreshing();
     }
 
-    private static Color HealthColor(string status) => status switch
+    private static string StatusLabel(FeedSummaryDto feed) => feed.IsPaused ? "Paused" : feed.HealthStatus;
+
+    private static string StatusPillClass(FeedSummaryDto feed) => feed.IsPaused
+        ? "ei-pill ei-pill-slate"
+        : feed.HealthStatus switch
+        {
+            "Healthy" => "ei-pill ei-pill-sage",
+            "Warning" => "ei-pill ei-pill-ochre",
+            _ => "ei-pill ei-pill-crimson",
+        };
+
+    private static string ErrorTextStyle(FeedSummaryDto feed)
     {
-        "Healthy" => Color.Success,
-        "Warning" => Color.Warning,
-        _ => Color.Error,
-    };
+        var color = !feed.IsPaused && feed.HealthStatus == "Warning" ? "var(--ei-ochre)" : "var(--ei-crimson)";
+        return $"font-size: 0.75rem; font-weight: 500; color: {color};";
+    }
 }

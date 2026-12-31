@@ -9,7 +9,11 @@
    the footer's submit button points at it through the HTML form attribute. *@
 <MudDialog Visible="Visible" VisibleChanged="OnVisibleChanged" Options="Options">
     <TitleContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2">Add feed</MudText>
+        <div class="d-flex align-center justify-space-between gap-2">
+            <MudText Typo="Typo.h6" HtmlTag="h2" Class="ei-serif">Add feed</MudText>
+            <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small" Class="ei-touch"
+                           aria-label="Close" title="Close" Disabled="_submitting" OnClick="Close" />
+        </div>
     </TitleContent>
     <DialogContent>
         <div class="dialog-scroll-content">
@@ -18,26 +22,26 @@
 
             @foreach (var error in _generalErrors)
             {
-                <MudAlert Severity="Severity.Error" Class="mb-3 wrap-anywhere" role="alert">@error</MudAlert>
+                <div class="ei-alert-crimson px-3 py-2 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem;">@error</div>
             }
 
             <MudTextField @bind-Value="_model.FeedUrl" For="() => _model.FeedUrl" Label="Feed URL" Variant="Variant.Outlined"
-                          InputType="InputType.Url" InputMode="InputMode.url" autocomplete="off" spellcheck="false" Class="mb-3"
+                          InputType="InputType.Url" InputMode="InputMode.url" autocomplete="off" spellcheck="false" Class="ei-mono mb-3"
                           HelperText="@(!_revealed && !_inspecting && _inspectError is null ? "Enter the feed address and we'll check it and fill in the rest." : null)" />
             @if (_inspecting)
             {
-                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-3">Checking feed…</MudText>
+                <p class="mt-0 mb-3" style="font-size: 0.75rem; color: var(--ei-ink-muted);">Checking feed…</p>
             }
             @if (_inspectError is not null)
             {
-                <MudText Typo="Typo.body2" Color="Color.Error" Class="mb-3 wrap-anywhere" role="alert">@_inspectError</MudText>
+                <p class="mt-0 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem; color: var(--ei-crimson);">@_inspectError</p>
             }
 
             @if (_revealed)
             {
                 <MudTextField @bind-Value="_model.Title" For="() => _model.Title" Label="Title" Variant="Variant.Outlined" Class="mb-3" />
 
-                <MudText Typo="Typo.subtitle2" Class="mb-1">Import articles from the past</MudText>
+                <MudText Typo="Typo.subtitle2" Class="mb-1" Style="color: var(--ei-ink-muted);">Import articles from the past</MudText>
                 <div class="d-flex flex-wrap gap-2">
                     <MudNumericField T="int" Value="_model.BackfillValue" ValueChanged="v => OnBackfillChanged(() => _model.BackfillValue = v)"
                                      For="() => _model.BackfillValue" Variant="Variant.Outlined" InputMode="InputMode.numeric"
@@ -53,10 +57,10 @@
                 </div>
                 @if (_inspection is not null)
                 {
-                    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-3" role="status">
+                    <p class="mt-1 mb-3" role="status" style="font-size: 0.75rem; color: var(--ei-ink-muted);">
                         Import last @_model.BackfillValue @_model.BackfillUnit.ToString().ToLowerInvariant()
                         (@_inspection.ItemsMatchingBackfill of @_inspection.TotalItemsInFeed items found)
-                    </MudText>
+                    </p>
                 }
 
                 <MudSelect T="int" @bind-Value="_model.PollIntervalMinutes" For="() => _model.PollIntervalMinutes"
@@ -73,7 +77,7 @@
                     </div>
                 }
 
-                <MudText Typo="Typo.subtitle2">What to send to Instapaper</MudText>
+                <MudText Typo="Typo.subtitle2" Style="color: var(--ei-ink-muted);">What to send to Instapaper</MudText>
                 <MudRadioGroup T="bool" @bind-Value="_model.PreferFeedContent" Class="d-flex flex-column gap-1">
                     <MudRadio T="bool" Value="false" Color="Color.Primary">Send the URL only (Instapaper fetches the page)</MudRadio>
                     <MudRadio T="bool" Value="true" Color="Color.Primary">Push the article content from the feed</MudRadio>
@@ -81,29 +85,31 @@
 
                 @if (_inspection is { HasFullContentBodies: false } inspection)
                 {
-                    <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2" role="status">
-                        @inspection.Warning
+                    <div class="ei-alert-ochre px-3 py-2 mt-2" role="status" style="font-size: 0.8125rem;">
+                        <div class="wrap-anywhere">@inspection.Warning</div>
                         @if (_model.PreferFeedContent)
                         {
-                            <MudCheckBox T="bool" @bind-Value="_model.FallbackToUrlIfContentMissing" Color="Color.Primary">Fall back to URL scrape if full content is missing</MudCheckBox>
+                            <MudCheckBox T="bool" @bind-Value="_model.FallbackToUrlIfContentMissing" Color="Color.Primary" Class="mt-1">Fall back to URL scrape if full content is missing</MudCheckBox>
                         }
-                    </MudAlert>
+                    </div>
                 }
             }
         </EditForm>
         </div>
     </DialogContent>
     <DialogActions>
-        <div class="d-flex flex-wrap justify-end gap-2 pa-2 w-100">
-            <MudButton Variant="Variant.Outlined" OnClick="Close" Disabled="_submitting">Cancel</MudButton>
+        <div class="d-flex flex-wrap justify-end gap-2 pa-2 mud-width-full">
+            <MudButton Variant="Variant.Outlined" Class="ei-btn-outline ei-touch" OnClick="Close" Disabled="_submitting">Cancel</MudButton>
             @if (_revealed)
             {
                 <MudButton ButtonType="ButtonType.Submit" form="add-feed-form" Variant="Variant.Filled" Color="Color.Primary"
+                           Class="ei-btn-primary ei-touch"
                            Disabled="@(_submitting || _inspecting)">@(_submitting ? "Adding…" : "Add feed")</MudButton>
             }
             else
             {
                 <MudButton ButtonType="ButtonType.Submit" form="add-feed-form" Variant="Variant.Filled" Color="Color.Primary"
+                           Class="ei-btn-primary ei-touch"
                            Disabled="_inspecting">@(_inspecting ? "Checking…" : "Check feed")</MudButton>
             }
         </div>

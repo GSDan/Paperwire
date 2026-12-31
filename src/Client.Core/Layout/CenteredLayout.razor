@@ -1,8 +1,37 @@
 @inherits LayoutComponentBase
 
-@* Chrome-less layout for pages shown before anyone is signed in (setup, login). *@
-<MudContainer MaxWidth="MaxWidth.Small" Class="my-4 my-sm-8 px-3 px-sm-4">
-    <MudPaper Elevation="2" Class="pa-4 pa-sm-6">
-        @Body
-    </MudPaper>
-</MudContainer>
+@* Chrome-less centered Editorial Ink layout for anonymous entry screens (/setup, /login, /register). *@
+<div class="ei-centered-shell">
+    <div class="ei-centered-toolbar">
+        <button type="button"
+                class="ei-icon-btn"
+                aria-label="@(IsDarkMode ? "Switch to light theme" : "Switch to dark theme")"
+                title="@(IsDarkMode ? "Switch to light theme" : "Switch to dark theme")"
+                @onclick="ToggleTheme">
+            @if (IsDarkMode)
+            {
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+            }
+            else
+            {
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            }
+        </button>
+    </div>
+
+    <main class="ei-centered-main">
+        <MudPaper Elevation="0" Class="ei-card ei-centered-card pa-5 pa-sm-7">
+            @Body
+        </MudPaper>
+    </main>
+</div>
+
+@code {
+    [CascadingParameter(Name = "IsDarkMode")] public bool IsDarkMode { get; set; }
+    [CascadingParameter(Name = "ToggleTheme")] public EventCallback ToggleTheme { get; set; }
+}

@@ -11,98 +11,133 @@
 
 <PageTitle>@(_feed?.Title ?? "Feed") - RSS to Instapaper</PageTitle>
 
-<MudButton Href="/" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-3">Dashboard</MudButton>
+<a href="" class="ei-back-link d-inline-flex align-center gap-1 mb-3">
+    <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Small" />
+    <span>Dashboard</span>
+</a>
 
 @if (_notFound)
 {
-    <MudAlert Severity="Severity.Warning" role="alert">This feed does not exist.</MudAlert>
+    <div class="ei-alert-ochre px-4 py-3" role="alert">This feed does not exist.</div>
 }
 else if (_loadFailed)
 {
-    <MudAlert Severity="Severity.Error" role="alert">
-        Could not load this feed.
-        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Inherit" OnClick="LoadAsync">Retry</MudButton>
-    </MudAlert>
+    <div class="ei-alert-crimson px-4 py-3 d-flex flex-wrap align-center justify-space-between gap-2" role="alert">
+        <span>Could not load this feed.</span>
+        <MudButton Variant="Variant.Outlined" Size="Size.Small" Class="ei-btn-outline ei-touch" OnClick="LoadAsync">Retry</MudButton>
+    </div>
 }
 else if (_feed is null || _articles is null)
 {
-    <MudText Color="Color.Secondary">Loading…</MudText>
+    <p style="color: var(--ei-ink-muted); font-size: 0.875rem;">Loading…</p>
 }
 else
 {
-    <div class="feed-detail-header mb-2">
-        <FeedFavicon FeedId="_feed.Id" Class="feed-detail-favicon" />
-        <MudText Typo="Typo.h4" HtmlTag="h1" Class="feed-detail-title">@_feed.Title</MudText>
-        <div class="feed-detail-controls">
-            @if (_feed.IsPaused)
-            {
-                <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Paused</MudChip>
-            }
-            else
-            {
-                <MudChip T="string" Size="Size.Small" Color="@HealthColor(_feed.HealthStatus)" Variant="Variant.Filled">@_feed.HealthStatus</MudChip>
-            }
-            <div class="feed-detail-actions">
-                @if (FeedLimits?.AllowManualSync != false)
+    <header class="ei-feed-header mb-4">
+        <div class="d-flex flex-column flex-sm-row align-center justify-space-between gap-4 mud-width-full">
+            <div class="d-flex flex-column flex-sm-row align-center gap-3 gap-sm-4 min-w-0 flex-grow-1">
+                @if (HasHeaderImage)
                 {
-                    var syncDisabledReason = ManualSyncDisabledReason(_feed);
-                    <SyncButton State="_feed.SyncState" Busy="_syncRequested"
-                                Disabled="@(syncDisabledReason is not null)" DisabledReason="@syncDisabledReason"
-                                OnClick="RequestSyncAsync" />
+                    <div class="ei-feed-icon-lg">
+                        <img src="@_feed.ImageUrl" alt="" class="article-card-image"
+                             @onerror="() => _headerImageBroken = true" />
+                    </div>
                 }
-                <MudIconButton Icon="@(_feed.IsPaused ? Icons.Material.Filled.PlayCircleOutline : Icons.Material.Filled.PauseCircleOutline)"
-                               Variant="Variant.Outlined" Size="Size.Medium" Disabled="_togglingPause"
-                               title="@(_feed.IsPaused ? "Resume feed" : "Pause feed")"
-                               aria-label="@(_feed.IsPaused ? "Resume feed" : "Pause feed")"
-                               OnClick="TogglePauseAsync" />
-                <MudIconButton Icon="@Icons.Material.Filled.Edit" Variant="Variant.Outlined" Size="Size.Medium"
-                               title="Edit feed" aria-label="Edit feed" OnClick="() => _showEdit = true" />
-                <MudIconButton Icon="@Icons.Material.Filled.DeleteForever" Variant="Variant.Filled" Color="Color.Error" Size="Size.Medium"
-                               title="Delete feed" aria-label="Delete feed" OnClick="() => _confirmDelete = true" />
+                else
+                {
+                    <FeedFavicon FeedId="_feed.Id" Size="32" WrapperClass="ei-feed-icon-lg" />
+                }
+                <div class="d-flex flex-column align-center align-sm-start min-w-0">
+                    <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif feed-detail-title">@_feed.Title</MudText>
+                    <div class="ei-mono wrap-anywhere mt-1" style="font-size: 0.75rem; color: var(--ei-ink-muted);">@FeedUrlMask.Mask(_feed.FeedUrl)</div>
+                    <div class="d-flex flex-wrap align-center justify-center justify-sm-start gap-2 mt-1">
+                        <span style="font-size: 0.8125rem; color: var(--ei-ink-muted);">
+                            @_feed.PushedArticlesCount of @_feed.TotalArticlesTracked articles synced
+                            <span aria-hidden="true"> &middot; </span>
+                            Last poll: @if (_feed.LastPolledUtc is { } polled) { <RelativeTimeText Utc="polled" /> } else { <text>not yet</text> }
+                            @if (_feed.IsPaused)
+                            {
+                                <span aria-hidden="true"> &middot; </span><span>Paused</span>
+                            }
+                        </span>
+                        <span class="@($"{FeedStatusPillClass(_feed)} d-none d-sm-inline-flex")">@FeedStatusLabel(_feed)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap align-center justify-center justify-sm-end gap-2 flex-shrink-0">
+                <span class="@($"{FeedStatusPillClass(_feed)} d-inline-flex d-sm-none")">@FeedStatusLabel(_feed)</span>
+                <div class="feed-detail-actions">
+                    @if (FeedLimits?.AllowManualSync != false)
+                    {
+                        var syncDisabledReason = ManualSyncDisabledReason(_feed);
+                        <SyncButton State="_feed.SyncState" Busy="_syncRequested"
+                                    Disabled="@(syncDisabledReason is not null)" DisabledReason="@syncDisabledReason"
+                                    OnClick="RequestSyncAsync" />
+                    }
+                    <button type="button"
+                            class="ei-btn-outline ei-icon-btn ei-touch d-inline-flex align-center justify-center"
+                            disabled="@_togglingPause"
+                            title="@(_feed.IsPaused ? "Resume feed" : "Pause feed")"
+                            aria-label="@(_feed.IsPaused ? "Resume feed" : "Pause feed")"
+                            @onclick="TogglePauseAsync">
+                        <MudIcon Icon="@(_feed.IsPaused ? Icons.Material.Filled.PlayArrow : Icons.Material.Filled.Pause)" Size="Size.Small" />
+                    </button>
+                    <button type="button"
+                            class="ei-btn-outline ei-icon-btn ei-touch d-inline-flex align-center justify-center"
+                            title="Edit feed"
+                            aria-label="Edit feed"
+                            @onclick="() => _showEdit = true">
+                        <MudIcon Icon="@Icons.Material.Filled.Edit" Size="Size.Small" />
+                    </button>
+                    <button type="button"
+                            class="ei-btn-danger ei-icon-btn ei-touch d-inline-flex align-center justify-center"
+                            title="Delete feed"
+                            aria-label="Delete feed"
+                            @onclick="() => _confirmDelete = true">
+                        <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" Size="Size.Small" />
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
-    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-1 wrap-anywhere">@FeedUrlMask.Mask(_feed.FeedUrl)</MudText>
-    <MudText Typo="Typo.body2" Class="mb-3">
-        @_feed.PushedArticlesCount of @_feed.TotalArticlesTracked articles synced
-        &middot; Last poll: @if (_feed.LastPolledUtc is { } polled) { <RelativeTimeText Utc="polled" /> } else { <text>not yet</text> }
-        @if (_feed.IsPaused)
-        {
-            <span> &middot; Paused</span>
-        }
-    </MudText>
+    </header>
+
     @if (_feedActionMessage is { } actionMessage)
     {
-        <MudAlert Severity="Severity.Warning" Class="mb-3 wrap-anywhere" role="alert">@actionMessage</MudAlert>
+        <div class="ei-alert-ochre px-4 py-3 mb-3 wrap-anywhere" role="alert">@actionMessage</div>
     }
     @if (_feed.LastErrorMessage is { } feedError)
     {
-        <MudText Typo="Typo.body2" Color="Color.Error" Class="mb-3 wrap-anywhere">@feedError</MudText>
+        <p class="mt-0 mb-3 wrap-anywhere" style="@FeedErrorTextStyle(_feed)">@feedError</p>
     }
 
-    <MudSelect T="string" Label="Status" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-3 feed-status-filter"
-               Value="_filter" ValueChanged="OnFilterChanged">
+    <div class="ei-filter-strip mb-4" role="group" aria-label="Filter articles by status">
         @foreach (var option in Filters)
         {
-            <MudSelectItem T="string" Value="@option">@option</MudSelectItem>
+            var selected = _filter == option;
+            <button type="button"
+                    class="@($"ei-pill ei-filter-pill{(selected ? " ei-filter-pill-active" : " ei-pill-outline")}")"
+                    aria-pressed="@(selected ? "true" : "false")"
+                    @onclick="() => OnFilterChanged(option)">
+                @option
+            </button>
         }
-    </MudSelect>
+    </div>
 
     @if (_articleSyncMessage is { } syncMessage)
     {
-        <MudAlert Severity="Severity.Warning" Class="mb-3" role="alert">@syncMessage</MudAlert>
+        <div class="ei-alert-ochre px-4 py-3 mb-3 wrap-anywhere" role="alert">@syncMessage</div>
     }
 
     @if (_articles.Items.Count == 0)
     {
-        <MudText Color="Color.Secondary">No articles@(_filter == "All" ? " yet." : " with this status.")</MudText>
+        <p style="color: var(--ei-ink-muted); font-size: 0.875rem;">No articles@(_filter == "All" ? " yet." : " with this status.")</p>
     }
     else
     {
-        <div class="article-card-list mb-3">
+        <div class="article-card-list mb-4">
             @foreach (var article in _articles.Items)
             {
-                <MudCard Elevation="1" Class="article-card" @key="article.Id">
+                <MudCard Elevation="0" Class="ei-card article-card" @key="article.Id">
                     @if (IsHttp(article.ImageUrl) && !_brokenImages.Contains(article.Id))
                     {
                         var brokenId = article.Id;
@@ -112,7 +147,7 @@ else
                         </div>
                     }
                     <div class="article-card-body">
-                        <MudText Typo="Typo.h6" HtmlTag="h2" Class="article-card-title">
+                        <MudText Typo="Typo.h6" HtmlTag="h2" Class="ei-serif article-card-title">
                             @if (IsHttp(article.ArticleUrl))
                             {
                                 <a href="@article.ArticleUrl" target="_blank" rel="noopener noreferrer" class="article-title-link">@Display(article)</a>
@@ -122,41 +157,47 @@ else
                                 @Display(article)
                             }
                         </MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="wrap-anywhere">
+                        <div class="wrap-anywhere" style="font-size: 0.8125rem; color: var(--ei-ink-muted);">
                             @if (!string.IsNullOrWhiteSpace(article.Authors))
                             {
                                 <span>@article.Authors</span>
                                 <span aria-hidden="true"> &middot; </span>
                             }
                             <RelativeTimeText Utc="article.PublishedUtc" />
-                        </MudText>
+                        </div>
                         @if (article.Categories.Count > 0)
                         {
                             <div class="article-card-tags">
                                 @foreach (var category in article.Categories.Take(2))
                                 {
-                                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="article-category-chip">@category</MudChip>
+                                    <span class="ei-pill ei-pill-outline">@category</span>
                                 }
                             </div>
                         }
                         @if (article.Status == "Pending" && article.RetryCount > 0 && article.NextRetryUtc is { } next)
                         {
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Next try <RelativeTimeText Utc="next" /></MudText>
+                            <div style="font-size: 0.75rem; color: var(--ei-ink-muted);">Next try <RelativeTimeText Utc="next" /></div>
                         }
                         @if (article.LastErrorMessage is { } error && (article.Status == "Pending" || article.Status == "Failed"))
                         {
-                            <MudText Typo="Typo.caption" Color="Color.Error" Class="wrap-anywhere">@error</MudText>
+                            <div class="wrap-anywhere" style="font-size: 0.75rem; font-weight: 500; color: var(--ei-crimson);">@error</div>
                         }
                     </div>
                     <div class="article-card-status">
-                        <MudChip T="string" Size="Size.Small" Color="@StatusColor(article)" Variant="Variant.Filled" title="@article.LastErrorMessage">@StatusLabel(article)</MudChip>
+                        <span class="@ArticleStatusPillClass(article)" title="@article.LastErrorMessage">@StatusLabel(article)</span>
                         @if (article.Status != "Pushed")
                         {
                             var syncing = _syncingArticles.Contains(article.Id);
                             var articleId = article.Id;
-                            <MudIconButton Icon="@Icons.Material.Filled.Sync" Color="Color.Info" Size="Size.Medium" Class="@(syncing ? "spin" : null)"
-                                           title="Sync this article now" aria-label="Sync this article now"
-                                           Disabled="syncing" OnClick="() => SyncArticleAsync(articleId)" />
+                            <button type="button"
+                                    class="ei-btn-outline ei-icon-btn ei-touch d-inline-flex align-center justify-center"
+                                    title="Sync this article now"
+                                    aria-label="Sync this article now"
+                                    aria-busy="@(syncing ? "true" : null)"
+                                    disabled="@syncing"
+                                    @onclick="() => SyncArticleAsync(articleId)">
+                                <MudIcon Icon="@Icons.Material.Filled.Sync" Size="Size.Small" Class="@(syncing ? "spin" : null)" />
+                            </button>
                         }
                     </div>
                 </MudCard>
@@ -164,7 +205,7 @@ else
         </div>
 
         <div class="d-flex flex-column flex-sm-row justify-space-between align-center gap-2">
-            <MudText Typo="Typo.body2" Color="Color.Secondary">@_articles.TotalCount article@(_articles.TotalCount == 1 ? "" : "s"), page @_articles.Page of @PageCount</MudText>
+            <span style="font-size: 0.8125rem; color: var(--ei-ink-muted);">@_articles.TotalCount article@(_articles.TotalCount == 1 ? "" : "s"), page @_articles.Page of @PageCount</span>
             <MudPagination Count="PageCount" Selected="_articles.Page" SelectedChanged="GoToAsync" Size="Size.Medium" BoundaryCount="1" MiddleCount="1" />
         </div>
     }
@@ -177,19 +218,21 @@ else
 
 <MudDialog Visible="_confirmDelete" Options="_deleteOptions" role="alertdialog">
     <TitleContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2">Delete this feed?</MudText>
+        <div class="d-flex align-center justify-space-between gap-2">
+            <MudText Typo="Typo.h6" HtmlTag="h2" Class="ei-serif">Delete this feed?</MudText>
+        </div>
     </TitleContent>
     <DialogContent>
-        <MudText>Any synced articles will remain in your Instapaper account.</MudText>
+        <p class="ma-0" style="font-size: 0.875rem; color: var(--ei-ink);">Any synced articles will remain in your Instapaper account.</p>
         @if (_deleteFailed)
         {
-            <MudAlert Severity="Severity.Error" Class="mt-3" role="alert">Could not delete the feed. Try again.</MudAlert>
+            <div class="ei-alert-crimson px-3 py-2 mt-3" role="alert" style="font-size: 0.875rem;">Could not delete the feed. Try again.</div>
         }
     </DialogContent>
     <DialogActions>
-        <div class="d-flex flex-wrap justify-end gap-2 pa-2 w-100">
-            <MudButton Variant="Variant.Outlined" Disabled="_deleting" OnClick="CancelDelete">Cancel</MudButton>
-            <MudButton Variant="Variant.Filled" Color="Color.Error" Disabled="_deleting" OnClick="DeleteAsync">Delete</MudButton>
+        <div class="d-flex flex-wrap justify-end gap-2 pa-2 mud-width-full">
+            <MudButton Variant="Variant.Outlined" Class="ei-btn-outline ei-touch" Disabled="_deleting" OnClick="CancelDelete">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Class="ei-btn-danger ei-touch" Disabled="_deleting" OnClick="DeleteAsync">Delete</MudButton>
         </div>
     </DialogActions>
 </MudDialog>
@@ -202,6 +245,7 @@ else
     private readonly CancellationTokenSource _disposed = new();
     private readonly HashSet<Guid> _syncingArticles = [];
     private readonly HashSet<Guid> _brokenImages = [];
+    private bool _headerImageBroken;
     private string? _articleSyncMessage;
     private string? _feedActionMessage;
     private bool _confirmDelete;
@@ -223,6 +267,7 @@ else
     private bool _loadFailed;
     private Guid _loadedId;
 
+    private bool HasHeaderImage => _feed is not null && IsHttp(_feed.ImageUrl) && !_headerImageBroken;
     private int PageCount => Math.Max(1, (int)Math.Ceiling((_articles?.TotalCount ?? 0) / (double)PageSize));
 
     protected override void OnInitialized() => Clock.Tick += OnClockTick;
@@ -242,6 +287,9 @@ else
         _filter = "All";
         _page = 1;
         _brokenImages.Clear();
+        _headerImageBroken = false;
+        _feedActionMessage = null;
+        _articleSyncMessage = null;
         await LoadAsync();
     }
 
@@ -520,9 +568,9 @@ else
         }
     }
 
-    private async Task OnFilterChanged(string? value)
+    private async Task OnFilterChanged(string value)
     {
-        _filter = value ?? "All";
+        _filter = value;
         await GoToAsync(1);
     }
 
@@ -555,19 +603,28 @@ else
         _ => "Pending",
     };
 
-    private static Color StatusColor(FeedArticleDto a) => a.Status switch
+    private static string ArticleStatusPillClass(FeedArticleDto a) => a.Status switch
     {
-        "Pushed" => Color.Success,
-        "Failed" => Color.Error,
-        "SkippedBacklog" => Color.Default,
-        _ when a.RetryCount > 0 => Color.Warning,
-        _ => Color.Info,
+        "Pushed" => "ei-pill ei-pill-sage",
+        "Failed" => "ei-pill ei-pill-crimson",
+        "SkippedBacklog" => "ei-pill ei-pill-slate",
+        _ => "ei-pill ei-pill-ochre",
     };
 
-    private static Color HealthColor(string status) => status switch
+    private static string FeedStatusLabel(FeedSummaryDto feed) => feed.IsPaused ? "Paused" : feed.HealthStatus;
+
+    private static string FeedStatusPillClass(FeedSummaryDto feed) => feed.IsPaused
+        ? "ei-pill ei-pill-slate"
+        : feed.HealthStatus switch
+        {
+            "Healthy" => "ei-pill ei-pill-sage",
+            "Warning" => "ei-pill ei-pill-ochre",
+            _ => "ei-pill ei-pill-crimson",
+        };
+
+    private static string FeedErrorTextStyle(FeedSummaryDto feed)
     {
-        "Healthy" => Color.Success,
-        "Warning" => Color.Warning,
-        _ => Color.Error,
-    };
+        var color = !feed.IsPaused && feed.HealthStatus == "Warning" ? "var(--ei-ochre)" : "var(--ei-crimson)";
+        return $"font-size: 0.8125rem; font-weight: 500; color: {color};";
+    }
 }

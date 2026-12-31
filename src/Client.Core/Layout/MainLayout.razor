@@ -1,40 +1,71 @@
 @inherits LayoutComponentBase
-@implements IDisposable
-@inject NavigationManager Navigation
-@inject IBrowserViewportService Viewport
 @inject ApiAuthenticationStateProvider Auth
 @inject IClientUiExtensions UiExtensions
 
 <MudLayout>
-    <MudAppBar Elevation="1">
-        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
-                       aria-label="Navigation menu" OnClick="() => _drawerOpen = !_drawerOpen" />
-        <MudText Typo="Typo.h6" Class="app-bar-title">RSS to Instapaper</MudText>
+    <MudAppBar Elevation="0" Class="ei-topbar" Fixed="true">
+        <a href="/" class="ei-brand-link">
+            <span class="ei-brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    <path d="M9 11a3 3 0 0 1 3 3" />
+                    <path d="M9 8a6 6 0 0 1 6 6" />
+                </svg>
+            </span>
+            <span class="app-bar-title">RSS to Instapaper</span>
+        </a>
+
+        <nav class="ei-topnav d-none d-sm-flex" aria-label="Primary navigation">
+            <NavMenu />
+        </nav>
+
         <MudSpacer />
-        <AuthorizeView>
-            <Authorized>
-                <MudText Typo="Typo.body2" Class="mr-3 d-none d-sm-flex flex-shrink-0">Signed in as&nbsp;<strong>@SignedInName(context.User.Identity?.Name)</strong></MudText>
-                <LogoutButton />
-            </Authorized>
-        </AuthorizeView>
+
+        <div class="d-flex align-center gap-1 gap-sm-2 flex-shrink-0">
+            <button type="button"
+                    class="ei-icon-btn"
+                    aria-label="@(IsDarkMode ? "Switch to light theme" : "Switch to dark theme")"
+                    title="@(IsDarkMode ? "Switch to light theme" : "Switch to dark theme")"
+                    @onclick="ToggleTheme">
+                @if (IsDarkMode)
+                {
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                }
+                else
+                {
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                }
+            </button>
+
+            <AuthorizeView>
+                <Authorized>
+                    <span class="ei-user-indicator d-none d-md-inline-flex">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <span>@SignedInName(context.User.Identity?.Name)</span>
+                    </span>
+                    <span class="d-none d-sm-inline-flex">
+                        <LogoutButton />
+                    </span>
+                    <span class="d-inline-flex d-sm-none">
+                        <LogoutButton IconOnly="true" />
+                    </span>
+                </Authorized>
+            </AuthorizeView>
+        </div>
     </MudAppBar>
 
-    <MudDrawer @bind-Open="_drawerOpen" Elevation="1" Variant="DrawerVariant.Responsive" ClipMode="DrawerClipMode.Always">
-        <AuthorizeView>
-            <Authorized>
-                <div class="d-sm-none px-4 pt-4 pb-2 wrap-anywhere">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Signed in as <strong>@SignedInName(context.User.Identity?.Name)</strong></MudText>
-                </div>
-                <MudDivider Class="d-sm-none mb-1" />
-            </Authorized>
-        </AuthorizeView>
-        <NavMenu />
-    </MudDrawer>
-
-    <MudMainContent>
+    <MudMainContent Class="ei-main-content">
         <RssToInstapaper.Client.Feeds.ToastHost />
 
-        <MudContainer MaxWidth="MaxWidth.Large" Class="py-3 py-sm-4 px-3 px-sm-6">
+        <MudContainer MaxWidth="MaxWidth.Large" Class="py-4 py-sm-6 px-4 px-sm-6">
             <AuthorizeView>
                 @if (UiExtensions.MainBannerExtra is { } mainBanner)
                 {
@@ -45,27 +76,18 @@
             @Body
         </MudContainer>
     </MudMainContent>
+
+    <nav class="ei-bottom-nav d-flex d-sm-none" aria-label="Primary navigation">
+        <NavMenu />
+    </nav>
 </MudLayout>
 
 @code {
-    private bool _drawerOpen = true;
+    [CascadingParameter(Name = "IsDarkMode")] public bool IsDarkMode { get; set; }
+    [CascadingParameter(Name = "ToggleTheme")] public EventCallback ToggleTheme { get; set; }
 
     private string SignedInName(string? identityName) =>
         !string.IsNullOrWhiteSpace(Auth.CurrentUser?.DisplayName)
             ? Auth.CurrentUser.DisplayName
             : identityName ?? string.Empty;
-
-    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
-
-    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) =>
-        _ = InvokeAsync(async () =>
-        {
-            if (_drawerOpen && await Viewport.GetCurrentBreakpointAsync() < Breakpoint.Md)
-            {
-                _drawerOpen = false;
-                StateHasChanged();
-            }
-        });
-
-    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
 }

@@ -6,14 +6,24 @@
 
 <AuthorizeView>
     <Authorized>
-        <MudButton Href="settings" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-3">Settings</MudButton>
+        <a href="settings" class="ei-back-link mb-3" style="color: var(--ei-ink-muted)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Settings</span>
+        </a>
     </Authorized>
     <NotAuthorized>
-        <MudButton Href="login" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-3">Sign in</MudButton>
+        <a href="login" class="ei-back-link mb-3" style="color: var(--ei-ink-muted)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Sign in</span>
+        </a>
     </NotAuthorized>
 </AuthorizeView>
 
-<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">About</MudText>
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-4">About</MudText>
 
 @if (UiExtensions.AboutPageOverride is { } aboutOverride)
 {
@@ -21,19 +31,19 @@
 }
 else
 {
-<MudCard Class="mb-4" Style="width: 100%; max-width: 40rem" aria-labelledby="project-heading">
-    <MudCardContent>
+<MudCard Elevation="0" Class="ei-card mb-4" Style="width: 100%; max-width: 42rem" aria-labelledby="project-heading">
+    <MudCardContent Class="pa-5">
         <div class="d-flex flex-wrap align-center gap-2 mb-2">
-            <MudText Typo="Typo.h6" HtmlTag="h2" id="project-heading">RSS to Instapaper</MudText>
-            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">Version @AppVersion.Current</MudChip>
+            <MudText Typo="Typo.h6" HtmlTag="h2" id="project-heading" Class="ei-serif">RSS to Instapaper</MudText>
+            <span class="ei-pill ei-pill-outline ei-mono">Version @AppVersion.Current</span>
         </div>
-        <MudText Typo="Typo.body1" Class="mb-2">
+        <MudText Typo="Typo.body1" Class="mb-2" Style="color: var(--ei-ink)">
             A self-hosted, multi-user appliance that monitors private and public RSS/Atom feeds and syncs articles directly to your Instapaper account.
         </MudText>
-        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+        <MudText Typo="Typo.body2" Class="mb-4" Style="color: var(--ei-ink-muted)">
             Copyright &copy; 2026 User-First Solutions
         </MudText>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch"
                    Href="@RepositoryUrl" Target="_blank" rel="noopener noreferrer"
                    StartIcon="@Icons.Material.Filled.Code">
             View source on GitHub
@@ -41,28 +51,29 @@ else
     </MudCardContent>
 </MudCard>
 
-<MudCard Style="width: 100%; max-width: 40rem" aria-labelledby="license-heading">
-    <MudCardContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2" id="license-heading" Class="mb-2">License (GNU AGPL-3.0-or-later)</MudText>
-        <MudText Typo="Typo.body2" Class="mb-3">
+<MudCard Elevation="0" Class="ei-card" Style="width: 100%; max-width: 42rem" aria-labelledby="license-heading">
+    <MudCardContent Class="pa-5">
+        <MudText Typo="Typo.h6" HtmlTag="h2" id="license-heading" Class="ei-serif mb-2">License (GNU AGPL-3.0-or-later)</MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink)">
             RSS to Instapaper is free, open-source software licensed under the <strong>GNU Affero General Public License</strong>,
-            version 3, or (at your option) any later version (<code>AGPL-3.0-or-later</code>).
+            version 3, or (at your option) any later version (<code class="ei-mono">AGPL-3.0-or-later</code>).
         </MudText>
-        <ul class="pl-5 mb-3" style="list-style: disc">
-            <li><MudText Typo="Typo.body2">You may freely run, study, share, and modify the software.</MudText></li>
-            <li><MudText Typo="Typo.body2">If you redistribute the software or host a modified version that users interact with over a network, you must make the corresponding source code available under the same license.</MudText></li>
-            <li><MudText Typo="Typo.body2">This program is distributed in the hope that it will be useful, but <strong>without any warranty</strong>; without even the implied warranty of merchantability or fitness for a particular purpose.</MudText></li>
+        <ul class="pl-5 mb-4" style="list-style: disc; color: var(--ei-ink)">
+            <li class="mb-1"><MudText Typo="Typo.body2" Style="color: var(--ei-ink)">You may freely run, study, share, and modify the software.</MudText></li>
+            <li class="mb-1"><MudText Typo="Typo.body2" Style="color: var(--ei-ink)">If you redistribute the software or host a modified version that users interact with over a network, you must make the corresponding source code available under the same license.</MudText></li>
+            <li><MudText Typo="Typo.body2" Style="color: var(--ei-ink)">This program is distributed in the hope that it will be useful, but <strong>without any warranty</strong>; without even the implied warranty of merchantability or fitness for a particular purpose.</MudText></li>
         </ul>
-        <div class="d-flex flex-wrap gap-2">
-            <MudButton Variant="Variant.Outlined" Href="@LicenseUrl" Target="_blank" rel="noopener noreferrer">
+        <div class="d-flex flex-wrap align-center gap-2">
+            <MudButton Variant="Variant.Outlined" DropShadow="false" Class="ei-btn-outline ei-touch" Href="@LicenseUrl" Target="_blank" rel="noopener noreferrer">
                 Read LICENSE.txt
             </MudButton>
-            <MudButton Variant="Variant.Outlined" Href="@NoticesUrl" Target="_blank" rel="noopener noreferrer">
+            <MudButton Variant="Variant.Outlined" DropShadow="false" Class="ei-btn-outline ei-touch" Href="@NoticesUrl" Target="_blank" rel="noopener noreferrer">
                 Third-party notices
             </MudButton>
-            <MudButton Variant="Variant.Text" Href="https://www.gnu.org/licenses/agpl-3.0.html" Target="_blank" rel="noopener noreferrer">
+            <MudLink Href="https://www.gnu.org/licenses/agpl-3.0.html" Target="_blank" rel="noopener noreferrer" Underline="Underline.Always"
+                     Class="ei-touch d-inline-flex align-center px-2" Style="color: var(--ei-accent); font-size: 0.875rem; font-weight: 600">
                 GNU AGPL-3.0 text
-            </MudButton>
+            </MudLink>
         </div>
     </MudCardContent>
 </MudCard>

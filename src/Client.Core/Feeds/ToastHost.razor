@@ -16,9 +16,11 @@
     {
         if (Toasts.Message is { } message)
         {
+            Snackbar.Configuration.PositionClass = Defaults.Classes.Position.BottomRight;
             Snackbar.Add(message, Severity.Success, options =>
             {
                 options.VisibleStateDuration = (int)ToastService.Duration.TotalMilliseconds;
+                options.SnackbarVariant = Variant.Filled;
             });
         }
     }

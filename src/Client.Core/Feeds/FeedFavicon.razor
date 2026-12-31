@@ -3,24 +3,45 @@
 @* The server looks the icon up (by the feed's origin only) and returns 404 when the site has none; then nothing is shown. *@
 @if (_src is not null)
 {
-    <img src="@_src" width="@Size" height="@Size" alt="" class="@CssClass" />
+    @if (!string.IsNullOrWhiteSpace(WrapperClass))
+    {
+        <div class="@WrapperClass">
+            <img src="@_src" width="@Size" height="@Size" alt="" class="@CssClass" style="@ImgStyle" />
+        </div>
+    }
+    else
+    {
+        <img src="@_src" width="@Size" height="@Size" alt="" class="@CssClass" style="@ImgStyle" />
+    }
 }
 
 @code {
     [Parameter, EditorRequired] public Guid FeedId { get; set; }
     [Parameter] public int Size { get; set; } = 20;
     [Parameter] public string? Class { get; set; }
+    [Parameter] public string? WrapperClass { get; set; }
 
     private string? _src;
+    private Guid _loadedFeedId;
 
     private string CssClass => string.IsNullOrWhiteSpace(Class) ? "feed-favicon" : $"feed-favicon {Class}";
+    private string ImgStyle => $"width: {Size}px; height: {Size}px; object-fit: contain;";
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
+        if (_loadedFeedId == FeedId)
+        {
+            return;
+        }
+
+        _loadedFeedId = FeedId;
+        _src = null;
+        var feedId = FeedId;
+
         try
         {
-            using var response = await Http.GetAsync($"api/feeds/{FeedId}/favicon");
-            if (response.IsSuccessStatusCode && response.Content.Headers.ContentType?.MediaType is { } type)
+            using var response = await Http.GetAsync($"api/feeds/{feedId}/favicon");
+            if (feedId == FeedId && response.IsSuccessStatusCode && response.Content.Headers.ContentType?.MediaType is { } type)
             {
                 _src = $"data:{type};base64,{Convert.ToBase64String(await response.Content.ReadAsByteArrayAsync())}";
             }

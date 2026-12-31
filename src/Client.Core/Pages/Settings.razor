@@ -8,57 +8,71 @@
 
 <PageTitle>Settings - RSS to Instapaper</PageTitle>
 
-<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-4">Settings</MudText>
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-4">Settings</MudText>
 
-<MudCard Class="mb-4" Style="width: 100%; max-width: 32rem" aria-labelledby="instapaper-heading">
-    <MudCardContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2" id="instapaper-heading" Class="mb-2">Instapaper connection</MudText>
+<MudCard Elevation="0" Class="ei-card mb-4" Style="width: 100%; max-width: 36rem" aria-labelledby="instapaper-heading">
+    <MudCardContent Class="pa-5">
+        <MudText Typo="Typo.h6" HtmlTag="h2" id="instapaper-heading" Class="ei-serif mb-3">Instapaper connection</MudText>
 
         @if (_callbackMessage is not null)
         {
-            <MudAlert Severity="@(Outcome == "connected" ? Severity.Success : Severity.Error)" Class="mb-3" role="status">@_callbackMessage</MudAlert>
+            @if (Outcome == "connected")
+            {
+                <MudAlert Severity="Severity.Success" Variant="Variant.Outlined" Elevation="0" Class="mb-3" role="status">@_callbackMessage</MudAlert>
+            }
+            else
+            {
+                <div class="ei-alert-crimson pa-3 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem">@_callbackMessage</div>
+            }
         }
         @foreach (var error in _connectionErrors)
         {
-            <MudAlert Severity="Severity.Error" Class="mb-3" role="alert">@error</MudAlert>
+            <div class="ei-alert-crimson pa-3 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem">@error</div>
         }
 
         @if (Me is null)
         {
-            <MudText Color="Color.Secondary">Loading…</MudText>
+            <MudText Style="color: var(--ei-ink-muted)">Loading…</MudText>
         }
         else if (Me.HasInstapaperCredentials)
         {
             @if (Me.InstapaperBlockedReason is not null)
             {
-                <MudAlert Severity="Severity.Error" Class="mb-3 wrap-anywhere" role="alert">
-                    <strong>Pushes are paused.</strong> Instapaper reported: @Me.InstapaperBlockedReason
-                    <MudText Typo="Typo.caption" Class="d-block mt-2">
+                <div class="ei-alert-crimson pa-3 mb-3 wrap-anywhere" role="alert" style="font-size: 0.8125rem; line-height: 1.5">
+                    <p class="mb-1"><strong>Pushes are paused.</strong> Instapaper reported: @Me.InstapaperBlockedReason</p>
+                    <p class="ma-0">
                         For HTTP 401/403, reconnect or paste a new token below. For HTTP 402 (quota), press
                         <em>Resume</em> once your Instapaper limit has reset.
-                    </MudText>
-                </MudAlert>
+                    </p>
+                </div>
             }
-            <MudText Class="mb-3">
+            <div class="d-flex flex-wrap align-center gap-2 mb-1">
+                <span class="ei-pill ei-pill-sage">Connected</span>
                 @if (Me.InstapaperUsername is { } name)
                 {
-                    <span>Connected as <strong>@name</strong>.</span>
+                    <span class="wrap-anywhere" style="font-size: 0.875rem; color: var(--ei-ink)">as <strong>@name</strong>.</span>
                 }
                 else
                 {
-                    <span>Connected with an access token.</span>
+                    <span style="font-size: 0.875rem; color: var(--ei-ink)">with an access token.</span>
                 }
-                @if (Me.InstapaperConnectedUtc is { } connected)
-                {
-                    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">Since @connected.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture)</MudText>
-                }
-            </MudText>
+            </div>
+            @if (Me.InstapaperConnectedUtc is { } connected)
+            {
+                <MudText Typo="Typo.caption" Class="d-block mb-3" Style="color: var(--ei-ink-muted)">
+                    Connected since @connected.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentCulture)
+                </MudText>
+            }
+            else
+            {
+                <div class="mb-3"></div>
+            }
             <div class="d-flex flex-wrap gap-2">
                 @if (Me.InstapaperBlockedReason is not null)
                 {
-                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ResumeAsync" Disabled="_busy">Resume</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch" OnClick="ResumeAsync" Disabled="_busy">Resume</MudButton>
                 }
-                <MudButton Variant="Variant.Outlined" Color="Color.Error" OnClick="DisconnectAsync" Disabled="_busy">Disconnect</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Error" DropShadow="false" Class="ei-btn-danger ei-touch" OnClick="DisconnectAsync" Disabled="_busy">Disconnect</MudButton>
             </div>
         }
         else
@@ -66,39 +80,40 @@
             @if (Me.InstapaperOAuthAvailable)
             {
                 @* Full-page navigation: the server redirects on to Instapaper. *@
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="api/instapaper/connect">Connect Instapaper</MudButton>
-                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mt-2">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch" Href="api/instapaper/connect">Connect Instapaper</MudButton>
+                <MudText Typo="Typo.caption" Class="d-block mt-2" Style="color: var(--ei-ink-muted)">
                     Only works for accounts allowed by this Instapaper app (Owner Only apps: the app owner only).
                 </MudText>
-                <MudDivider Class="my-3" />
+                <MudDivider Class="my-4" Style="border-color: var(--ei-border)" />
             }
 
             <EditForm EditContext="_tokenContext" OnValidSubmit="SaveTokenAsync">
                 <DataAnnotationsValidator />
                 <MudTextField @bind-Value="_tokenModel.AccessToken" For="() => _tokenModel.AccessToken" Label="Paste an access token"
-                              Variant="Variant.Outlined" InputType="InputType.Password" autocomplete="off" Disabled="_busy" Class="mb-3"
+                              Variant="Variant.Outlined" InputType="InputType.Password" autocomplete="off" Disabled="_busy" Class="ei-mono mb-3"
+                              Style="font-family: var(--ei-mono)"
                               HelperText="In the Instapaper developer dashboard open Applications, pick your app, then choose Generate access token." />
-                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Disabled="_busy">@(_busy ? "Saving…" : "Save token")</MudButton>
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch" Disabled="_busy">@(_busy ? "Saving…" : "Save token")</MudButton>
             </EditForm>
         }
     </MudCardContent>
 </MudCard>
 
-<MudCard Class="mb-4" Style="width: 100%; max-width: 32rem" aria-labelledby="change-password-heading">
-    <MudCardContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2" id="change-password-heading">Change password</MudText>
-        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">Your other signed-in devices will be signed out within a few minutes.</MudText>
+<MudCard Elevation="0" Class="ei-card mb-4" Style="width: 100%; max-width: 36rem" aria-labelledby="change-password-heading">
+    <MudCardContent Class="pa-5">
+        <MudText Typo="Typo.h6" HtmlTag="h2" id="change-password-heading" Class="ei-serif">Change password</MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink-muted)">Your other signed-in devices will be signed out within a few minutes.</MudText>
 
         <EditForm EditContext="_editContext" OnValidSubmit="SubmitAsync">
             <DataAnnotationsValidator />
 
             @if (_saved)
             {
-                <MudAlert Severity="Severity.Success" Class="mb-3" role="status">Password changed.</MudAlert>
+                <MudAlert Severity="Severity.Success" Variant="Variant.Outlined" Elevation="0" Class="mb-3" role="status">Password changed.</MudAlert>
             }
             @foreach (var error in _generalErrors)
             {
-                <MudAlert Severity="Severity.Error" Class="mb-3" role="alert">@error</MudAlert>
+                <div class="ei-alert-crimson pa-3 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem">@error</div>
             }
 
             <MudTextField @bind-Value="_model.CurrentPassword" For="() => _model.CurrentPassword" Label="Current password" Variant="Variant.Outlined"
@@ -107,23 +122,23 @@
                           InputType="InputType.Password" autocomplete="new-password" Disabled="_submitting" Class="mb-3" />
             <MudTextField @bind-Value="_model.ConfirmPassword" For="() => _model.ConfirmPassword" Label="Confirm new password" Variant="Variant.Outlined"
                           InputType="InputType.Password" autocomplete="new-password" Disabled="_submitting" Class="mb-3" />
-            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Disabled="_submitting">@(_submitting ? "Saving…" : "Change password")</MudButton>
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" DropShadow="false" Class="ei-btn-primary ei-touch" Disabled="_submitting">@(_submitting ? "Saving…" : "Change password")</MudButton>
         </EditForm>
     </MudCardContent>
 </MudCard>
 
 @if (UiExtensions.SettingsExtra is { } settingsExtra)
 {
-    <div class="mb-4">
+    <div class="mb-4" style="width: 100%; max-width: 36rem">
         <DynamicComponent Type="settingsExtra" />
     </div>
 }
 
-<MudCard Style="width: 100%; max-width: 32rem" aria-labelledby="about-heading">
-    <MudCardContent>
-        <MudText Typo="Typo.h6" HtmlTag="h2" id="about-heading" Class="mb-1">About</MudText>
-        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">Source code and license information for RSS to Instapaper.</MudText>
-        <MudButton Variant="Variant.Outlined" Href="about" StartIcon="@Icons.Material.Filled.Info">About RSS to Instapaper</MudButton>
+<MudCard Elevation="0" Class="ei-card" Style="width: 100%; max-width: 36rem" aria-labelledby="about-heading">
+    <MudCardContent Class="pa-5">
+        <MudText Typo="Typo.h6" HtmlTag="h2" id="about-heading" Class="ei-serif mb-1">About</MudText>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink-muted)">Source code and license information for RSS to Instapaper.</MudText>
+        <MudButton Variant="Variant.Outlined" DropShadow="false" Class="ei-btn-outline ei-touch" Href="about" StartIcon="@Icons.Material.Filled.Info">About RSS to Instapaper</MudButton>
     </MudCardContent>
 </MudCard>
 

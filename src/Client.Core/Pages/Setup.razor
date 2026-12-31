@@ -12,14 +12,25 @@
 
 <PageTitle>Setup - RSS to Instapaper</PageTitle>
 
-<MudText Typo="Typo.h4" HtmlTag="h1" Class="mb-1">Welcome to RSS to Instapaper</MudText>
-<MudText Color="Color.Secondary" Class="mb-4">Create the administrator account to finish setting up this instance.</MudText>
+<div class="d-inline-flex align-center gap-2 mb-4">
+    <span class="ei-brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            <path d="M9 11a3 3 0 0 1 3 3" />
+            <path d="M9 8a6 6 0 0 1 6 6" />
+        </svg>
+    </span>
+    <span class="app-bar-title">RSS to Instapaper</span>
+</div>
+
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-1">Welcome to RSS to Instapaper</MudText>
+<MudText Typo="Typo.body2" Class="mb-4" Style="color: var(--ei-ink-muted)">Create the administrator account to finish setting up this instance.</MudText>
 
 @if (_alreadyProvisioned)
 {
-    <MudAlert Severity="Severity.Info" role="status">
-        This instance has already been set up. <MudLink Href="/">Continue to the app</MudLink>.
-    </MudAlert>
+    <div class="ei-alert-info pa-3" role="status" style="font-size: 0.875rem">
+        This instance has already been set up. <MudLink Href="/" Underline="Underline.Always" Style="color: var(--ei-accent); font-weight: 600">Continue to the app</MudLink>.
+    </div>
 }
 else if (_model is not null && _editContext is not null)
 {
@@ -28,10 +39,10 @@ else if (_model is not null && _editContext is not null)
 
         @foreach (var error in _generalErrors)
         {
-            <MudAlert Severity="Severity.Error" Class="mb-3" role="alert">@error</MudAlert>
+            <div class="ei-alert-crimson pa-3 mb-3 wrap-anywhere" role="alert" style="font-size: 0.875rem">@error</div>
         }
 
-        <MudText Typo="Typo.h6" HtmlTag="h2" Class="mb-2">Administrator</MudText>
+        <MudText Typo="Typo.h6" HtmlTag="h2" Class="ei-serif mb-2">Administrator</MudText>
 
         <MudTextField @bind-Value="_model.AdminUsername" For="() => _model.AdminUsername"
                       Label="@(UiExtensions.UseEmailLogin ? "Email" : "Username")" Variant="Variant.Outlined"
@@ -45,12 +56,12 @@ else if (_model is not null && _editContext is not null)
         <MudTextField @bind-Value="_model.ConfirmPassword" For="() => _model.ConfirmPassword" Label="Confirm password" Variant="Variant.Outlined"
                       InputType="InputType.Password" Class="mb-4" Disabled="_submitting" autocomplete="new-password" Immediate="true" />
 
-        <MudPaper Outlined="true" Class="pa-3 pa-sm-4 mb-4">
+        <MudPaper Elevation="0" Outlined="true" Class="pa-3 pa-sm-4 mb-4" Style="background: var(--ei-surface-subtle); border-color: var(--ei-border); border-radius: 8px">
             <MudSwitch @bind-Value="_model.ConfigureOAuth" Color="Color.Primary" Disabled="_submitting" Label="Instapaper OAuth app (optional)" />
 
             @if (!_model.ConfigureOAuth)
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                <MudText Typo="Typo.body2" Style="color: var(--ei-ink-muted)">
                     Lets users connect with a "Connect Instapaper" button. Without it they can still paste an access
                     token from the Instapaper developer dashboard. You can configure this later under Admin.
                 </MudText>
@@ -58,25 +69,28 @@ else if (_model is not null && _editContext is not null)
             else
             {
                 <MudTextField @bind-Value="_model.InstapaperClientId" For="() => _model.InstapaperClientId" Label="Client ID" Variant="Variant.Outlined"
-                              Class="mt-3 mb-3" Disabled="_submitting" autocomplete="off" spellcheck="false" Immediate="true" />
+                              Class="ei-mono mt-3 mb-3" Disabled="_submitting" autocomplete="off" spellcheck="false" Immediate="true"
+                              Style="font-family: var(--ei-mono)" />
                 <MudTextField @bind-Value="_model.InstapaperClientSecret" For="() => _model.InstapaperClientSecret" Label="Client secret" Variant="Variant.Outlined"
                               InputType="InputType.Password" Class="mb-3" Disabled="_submitting" autocomplete="off" Immediate="true" />
                 <MudTextField @bind-Value="_model.PublicBaseUrl" For="() => _model.PublicBaseUrl" Label="Public base URL" Variant="Variant.Outlined"
-                              Class="mb-2" Disabled="_submitting" InputMode="InputMode.url" spellcheck="false" Immediate="true" />
+                              Class="ei-mono mb-2" Disabled="_submitting" InputMode="InputMode.url" spellcheck="false" Immediate="true"
+                              Style="font-family: var(--ei-mono)" />
 
                 @if (_model.RedirectUriPreview is { } redirectUri)
                 {
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Register this redirect URI in the Instapaper developer dashboard:</MudText>
-                    <MudText Typo="Typo.body2"><code class="wrap-anywhere" style="user-select: all">@redirectUri</code></MudText>
+                    <MudText Typo="Typo.caption" Style="color: var(--ei-ink-muted)">Register this redirect URI in the Instapaper developer dashboard:</MudText>
+                    <MudText Typo="Typo.body2"><code class="ei-mono wrap-anywhere" style="user-select: all">@redirectUri</code></MudText>
                 }
                 else
                 {
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">The address users reach this app at, e.g. https://rss.example.com (no path).</MudText>
+                    <MudText Typo="Typo.caption" Style="color: var(--ei-ink-muted)">The address users reach this app at, e.g. https://rss.example.com (no path).</MudText>
                 }
             }
         </MudPaper>
 
-        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Disabled="_submitting">
+        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" FullWidth="true"
+                   DropShadow="false" Class="ei-btn-primary ei-touch" Disabled="_submitting">
             @if (_submitting)
             {
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
