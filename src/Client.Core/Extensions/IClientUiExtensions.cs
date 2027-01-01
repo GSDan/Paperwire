@@ -13,6 +13,7 @@ public interface IClientUiExtensions
     bool UseEmailLogin => false;
     Type? MainBannerExtra => null;
     Type? NavMenuExtra => null;
+    Type? UserIndicatorOverride => null;
     Type? SettingsExtra => null;
     Type? DashboardLimitNotice => null;
     Type? FeedCardStatusExtra => null;

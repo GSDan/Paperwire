@@ -37,13 +37,22 @@
 
             <AuthorizeView>
                 <Authorized>
-                    <span class="ei-user-indicator d-none d-md-inline-flex">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
-                        </svg>
-                        <span>@SignedInName(context.User.Identity?.Name)</span>
-                    </span>
+                    @if (UiExtensions.UserIndicatorOverride is { } userIndicator)
+                    {
+                        <span class="d-none d-md-inline-flex align-center">
+                            <DynamicComponent Type="userIndicator" Parameters="@(new Dictionary<string, object> { ["DisplayName"] = SignedInName(context.User.Identity?.Name) })" />
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="ei-user-indicator d-none d-md-inline-flex">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span>@SignedInName(context.User.Identity?.Name)</span>
+                        </span>
+                    }
                     <span class="d-none d-sm-inline-flex">
                         <LogoutButton />
                     </span>

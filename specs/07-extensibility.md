@@ -237,6 +237,7 @@ Each `Type?` slot is a nullable Razor component type rendered via `<DynamicCompo
 | `UseEmailLogin` (`bool`) | `Login.razor`, `Setup.razor`, `Register.razor` | When `true`, labels identifier fields `"Email"` with `InputType.Email`, `InputMode.email`, `autocomplete="email"`, and email-appropriate validation/error text while keeping existing JSON contract property names unchanged. |
 | `MainBannerExtra` (`Type?`) | `MainLayout.razor` (inside `<AuthorizeView>`, adjacent to `<InstapaperBanner />`) | Global banner shown across signed-in pages. |
 | `NavMenuExtra` (`Type?`) | `NavMenu.razor` (inside `<AuthorizeView>`) | Extra navigation links for signed-in users. |
+| `UserIndicatorOverride` (`Type?`) | `MainLayout.razor` (desktop top bar, inside `<AuthorizeView><Authorized>`) | Replaces the default `.ei-user-indicator` with a custom component receiving `Parameters = new Dictionary<string, object> { ["DisplayName"] = displayName }`; defaults to `null`. |
 | `SettingsExtra` (`Type?`) | `Settings.razor` (above or below existing cards) | Additional personal settings card(s). |
 | `DashboardLimitNotice` (`Type?`) | `Home.razor` (shown when `MaxActiveFeeds` is configured) | Contextual banner/action next to or below the active-feed limit indicator. |
 | `FeedCardStatusExtra` (`Type?`) | `Home.razor` (inside each feed card) | Per-feed contextual status/notice rendered with `Parameters = new Dictionary<string, object> { ["Feed"] = feed }`. |

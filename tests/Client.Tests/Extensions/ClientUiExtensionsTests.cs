@@ -20,6 +20,7 @@ public sealed class ClientUiExtensionsTests
         extensions.UseEmailLogin.Should().BeFalse();
         extensions.MainBannerExtra.Should().BeNull();
         extensions.NavMenuExtra.Should().BeNull();
+        extensions.UserIndicatorOverride.Should().BeNull();
         extensions.SettingsExtra.Should().BeNull();
         extensions.DashboardLimitNotice.Should().BeNull();
         extensions.FeedCardStatusExtra.Should().BeNull();

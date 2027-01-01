@@ -134,7 +134,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
   - **Desktop (`>= 600 px`, `sm+`) — Horizontal Top Navigation Bar:**
     - Single flat bar (`--ei-surface`, `1px solid var(--ei-border)` bottom border, `Elevation="0"`, `56 px` height).
     - Left cluster: Brand link to `/` rendering `<BrandLockup />` (terracotta bookmark/RSS SVG icon + bold serif `AppName` wordmark + optional muted `AppSubtitle`, defaulting to **Paperwire** *for Instapaper*) followed by horizontal navigation links: **Dashboard** (`/`), **Settings** (`/settings`, signed-in only), any host-provided `IClientUiExtensions.NavMenuExtra` slot (inside `<AuthorizeView>`), **Admin** (`/admin`, `Admin` role only), and **About** (`/about`). The active destination is highlighted in `--ei-accent` semi-bold with a `2 px` terracotta bottom underline; inactive destinations use `--ei-ink-muted`.
-    - Right cluster: Theme toggle icon button, signed-in user indicator (`Auth.CurrentUser?.DisplayName` falling back to the Identity username; `07-extensibility.md` §2.3) with a subtle user icon, and the **Sign out** button (`LogoutButton`).
+    - Right cluster: Theme toggle icon button, signed-in user indicator (`Auth.CurrentUser?.DisplayName` falling back to the Identity username; `07-extensibility.md` §2.3) with a subtle user icon (replaceable via `IClientUiExtensions.UserIndicatorOverride`), and the **Sign out** button (`LogoutButton`).
   - **Mobile (`< 600 px`, `xs`) — Compact Top Bar + Fixed Bottom Tab Bar:**
     - **Compact top bar** (`48 px` height, `--ei-surface`, `1px` bottom `--ei-border`): Brand mark + serif title on the left (truncating cleanly if needed); right side holds the theme toggle and a touch-sized (`>= 44 × 44 px`) **Sign out** icon button (`aria-label="Sign out"`), keeping a single uncluttered row.
     - **Fixed bottom tab bar** (`position: fixed; bottom: 0; inset-inline: 0; background: var(--ei-surface); border-top: 1px solid var(--ei-border); padding-bottom: env(safe-area-inset-bottom)`): Displays icon-above-label navigation tabs (**Dashboard**, **Settings** when signed in, **Admin** for admins, **About**, plus any `IClientUiExtensions.NavMenuExtra` items). Every tab meets the `>= 44 × 44 px` touch-target minimum; the active tab renders in `--ei-accent` semi-bold and inactive tabs in `--ei-ink-muted`.
@@ -290,8 +290,8 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
 - Renders a calm Editorial Ink card/panel with serif `h1` `"Not Found"`, muted explanation text, and an action link back to the Dashboard (`/`).
 
 ### Preserved UI Extension Slots (`IClientUiExtensions`)
-All 12 host extension seams defined in `07-extensibility.md` §5.2 remain first-class and unaffected in contract by the Editorial Ink redesign:
-`UseEmailLogin`, `MainBannerExtra`, `NavMenuExtra`, `SettingsExtra`, `DashboardLimitNotice`, `FeedCardStatusExtra`, `PollIntervalNotice`, `LoginFooterExtra`, `AdminUsersSectionOverride`, `AdminExtra`, `AboutPageOverride`, and `AnonymousHomeOverride`.
+All host extension seams defined in `07-extensibility.md` §5.2 remain first-class and unaffected in contract by the Editorial Ink redesign:
+`AppName`, `AppSubtitle`, `UseEmailLogin`, `MainBannerExtra`, `NavMenuExtra`, `UserIndicatorOverride`, `SettingsExtra`, `DashboardLimitNotice`, `FeedCardStatusExtra`, `PollIntervalNotice`, `LoginFooterExtra`, `AdminUsersSectionOverride`, `AdminExtra`, `AboutPageOverride`, and `AnonymousHomeOverride`.
 
 ---
 
