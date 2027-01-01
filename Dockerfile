@@ -22,7 +22,7 @@ RUN dotnet publish src/Client/Paperwire.Client.csproj -c Release --no-restore -p
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 LABEL org.opencontainers.image.title="Paperwire" \
       org.opencontainers.image.description="Self-hosted, multi-user RSS-to-Instapaper sync appliance" \
-      org.opencontainers.image.source="https://github.com/GSDan/rss-to-instapaper-blazor" \
+      org.opencontainers.image.source="https://github.com/GSDan/Paperwire" \
       org.opencontainers.image.licenses="AGPL-3.0-or-later"
 WORKDIR /app
 
