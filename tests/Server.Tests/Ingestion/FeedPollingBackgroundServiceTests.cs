@@ -3,13 +3,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Tests.Ingestion;
+namespace Paperwire.Server.Tests.Ingestion;
 
 public sealed class FeedPollingBackgroundServiceTests : IngestionTestBase
 {

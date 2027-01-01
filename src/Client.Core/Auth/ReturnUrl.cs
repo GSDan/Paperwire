@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Client.Auth;
+namespace Paperwire.Client.Auth;
 
 /// <summary>
 /// Guards the <c>/login?returnUrl=…</c> round trip against open redirects: only app-local paths are honoured

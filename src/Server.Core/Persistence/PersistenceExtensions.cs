@@ -1,9 +1,9 @@
 using System.Data.Common;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Configuration;
+using Paperwire.Server.Configuration;
 
-namespace RssToInstapaper.Server.Persistence;
+namespace Paperwire.Server.Persistence;
 
 public static class PersistenceExtensions
 {

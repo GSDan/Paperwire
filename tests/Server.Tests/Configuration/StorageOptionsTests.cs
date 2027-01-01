@@ -3,13 +3,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using RssToInstapaper.Server.Configuration;
+using Paperwire.Server.Configuration;
 
-namespace RssToInstapaper.Server.Tests.Configuration;
+namespace Paperwire.Server.Tests.Configuration;
 
 public sealed class StorageOptionsTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "rss-to-instapaper-tests", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "paperwire-tests", Guid.NewGuid().ToString("N"));
 
     [Fact]
     public void AddStorage_RelativeDataDirectory_ResolvesAgainstContentRoot()

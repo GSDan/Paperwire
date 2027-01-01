@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace RssToInstapaper.Server.Persistence.Migrations
+namespace Paperwire.Server.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class AddFeedBackfillCutoff : Migration

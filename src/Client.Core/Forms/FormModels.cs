@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Forms;
+namespace Paperwire.Client.Forms;
 
 /// <summary><c>/login</c> form. Must be public because <see cref="CustomValidationAttribute"/> requires a public validator type.</summary>
 public sealed class LoginModel

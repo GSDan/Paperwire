@@ -2,11 +2,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 public static class AppIdentityServiceCollectionExtensions
 {
@@ -17,7 +17,7 @@ public static class AppIdentityServiceCollectionExtensions
     public static IServiceCollection AddAppIdentity(
         this IServiceCollection services,
         IConfiguration? configuration = null,
-        RssToInstapaperCoreOptions? coreOptions = null)
+        PaperwireCoreOptions? coreOptions = null)
     {
         if (configuration is not null)
         {

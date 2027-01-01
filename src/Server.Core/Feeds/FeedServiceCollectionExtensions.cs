@@ -1,20 +1,25 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 public static class FeedServiceCollectionExtensions
 {
+    public const string DefaultUserAgent = "Paperwire/1.0";
+
     public static IServiceCollection AddFeeds(
         this IServiceCollection services,
         IConfiguration? configuration = null,
-        RssToInstapaperCoreOptions? coreOptions = null)
+        PaperwireCoreOptions? coreOptions = null)
     {
         if (configuration is not null)
         {
             services.Configure<FeedLimitsOptions>(configuration.GetSection(FeedLimitsOptions.SectionName));
             services.Configure<OutboundNetworkOptions>(configuration.GetSection(OutboundNetworkOptions.SectionName));
         }
+
+        var configuredUserAgent = configuration?["Feeds:UserAgent"]?.Trim();
+        var userAgent = string.IsNullOrWhiteSpace(configuredUserAgent) ? DefaultUserAgent : configuredUserAgent;
 
         services.TryAddScoped<IFeedLimitsService, ConfiguredFeedLimitsService>();
         services.AddSingleton<FeedActivationLock>();
@@ -23,14 +28,14 @@ public static class FeedServiceCollectionExtensions
         var faviconClient = services.AddHttpClient<IFaviconService, FaviconService>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(10);
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("RssToInstapaper/1.0");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
         }).ConfigurePrimaryHttpMessageHandler(sp =>
             OutboundNetworkPolicy.CreateHandler(sp.GetRequiredService<IOptions<OutboundNetworkOptions>>().Value));
 
         var feedClient = services.AddHttpClient<IFeedFetcher, FeedFetcher>(client =>
         {
             client.Timeout = TimeSpan.FromSeconds(20);
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("RssToInstapaper/1.0");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
         }).ConfigurePrimaryHttpMessageHandler(sp =>
             OutboundNetworkPolicy.CreateHandler(sp.GetRequiredService<IOptions<OutboundNetworkOptions>>().Value));
 

@@ -1,10 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Provisioning;
-using RssToInstapaper.Server.Tests.Infrastructure;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Provisioning;
+using Paperwire.Server.Tests.Infrastructure;
 
-namespace RssToInstapaper.Server.Tests.Provisioning;
+namespace Paperwire.Server.Tests.Provisioning;
 
 public sealed class SystemStateServiceTests : IDisposable
 {

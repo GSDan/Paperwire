@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 /// <summary>Serializes feed activation (add, revive, resume) per user so concurrent requests cannot race past <c>MaxActiveFeeds</c>.</summary>
 public sealed class FeedActivationLock

@@ -2,12 +2,12 @@ using System.Security.Cryptography;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 /// <summary>
 /// Instapaper account connection (specs/03-api-contracts.md §3, specs/01-architecture-srs.md §5):

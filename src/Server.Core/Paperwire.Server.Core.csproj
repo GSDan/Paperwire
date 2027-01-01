@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>RssToInstapaper.Server</RootNamespace>
+    <RootNamespace>Paperwire.Server</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,11 +31,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Shared\RssToInstapaper.Shared.csproj" />
+    <ProjectReference Include="..\Shared\Paperwire.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="RssToInstapaper.Server.Tests" />
+    <InternalsVisibleTo Include="Paperwire.Server.Tests" />
   </ItemGroup>
 
 </Project>

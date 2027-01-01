@@ -1,6 +1,6 @@
-# Contributing to RSS to Instapaper
+# Contributing to Paperwire
 
-Thank you for your interest in contributing to **RSS to Instapaper**!
+Thank you for your interest in contributing to **Paperwire**!
 
 ## Development Guidelines
 
@@ -17,7 +17,7 @@ This project follows a **Spec-Driven Development (SDD)** workflow:
 
 ## Contributor License Agreement (CLA)
 
-RSS to Instapaper is released under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** and copyright is held by **User-First Solutions**.
+Paperwire is released under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** and copyright is held by **User-First Solutions**.
 
 To keep licensing clear and flexible for the project maintainer, all non-trivial contributions (pull requests) require a **Contributor License Agreement (CLA)** granting **User-First Solutions** a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to use, modify, distribute, and relicense your contribution alongside the project—while you retain copyright to your own work.
 

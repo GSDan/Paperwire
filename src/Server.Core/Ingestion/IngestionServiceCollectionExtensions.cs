@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 public static class IngestionServiceCollectionExtensions
 {

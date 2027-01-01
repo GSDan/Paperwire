@@ -7,20 +7,20 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
-using RssToInstapaper.Server.Configuration;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Provisioning;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Users;
+using Paperwire.Server.Configuration;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Identity;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Provisioning;
+using Paperwire.Server.Security;
+using Paperwire.Server.Users;
 
-namespace RssToInstapaper.Server;
+namespace Paperwire.Server;
 
-/// <summary>Optional customization hooks when composing <see cref="RssToInstapaperCoreExtensions"/> into a host (specs/07-extensibility.md §2, §4).</summary>
-public sealed class RssToInstapaperCoreOptions
+/// <summary>Optional customization hooks when composing <see cref="PaperwireCoreExtensions"/> into a host (specs/07-extensibility.md §2, §4).</summary>
+public sealed class PaperwireCoreOptions
 {
     public Action<AuthOptions>? ConfigureAuth { get; set; }
     public Action<IdentityBuilder>? ConfigureIdentity { get; set; }
@@ -29,15 +29,15 @@ public sealed class RssToInstapaperCoreOptions
 }
 
 /// <summary>Server library composition helpers (specs/07-extensibility.md §2).</summary>
-public static class RssToInstapaperCoreExtensions
+public static class PaperwireCoreExtensions
 {
-    public static IServiceCollection AddRssToInstapaperCore(
+    public static IServiceCollection AddPaperwireCore(
         this IServiceCollection services,
         IConfiguration configuration,
         IHostEnvironment environment,
-        Action<RssToInstapaperCoreOptions>? configure = null)
+        Action<PaperwireCoreOptions>? configure = null)
     {
-        var options = new RssToInstapaperCoreOptions();
+        var options = new PaperwireCoreOptions();
         configure?.Invoke(options);
 
         var storage = services.AddStorage(configuration, environment);
@@ -62,7 +62,7 @@ public static class RssToInstapaperCoreExtensions
         return services;
     }
 
-    public static WebApplication UseRssToInstapaperCoreMiddleware(this WebApplication app)
+    public static WebApplication UsePaperwireCoreMiddleware(this WebApplication app)
     {
         // First: everything after this must see the client's real scheme and IP (Secure cookies, rate limiting).
         app.UseForwardedHeaders();
@@ -82,7 +82,7 @@ public static class RssToInstapaperCoreExtensions
         return app;
     }
 
-    public static IEndpointRouteBuilder MapRssToInstapaperCoreEndpoints(
+    public static IEndpointRouteBuilder MapPaperwireCoreEndpoints(
         this IEndpointRouteBuilder app, bool mapStaticAssets = true)
     {
         // Authorization is deny-by-default (fallback policy), so public endpoints opt out explicitly.
@@ -106,7 +106,7 @@ public static class RssToInstapaperCoreExtensions
         return app;
     }
 
-    public static IEndpointRouteBuilder MapRssToInstapaperFallback(this IEndpointRouteBuilder app)
+    public static IEndpointRouteBuilder MapPaperwireFallback(this IEndpointRouteBuilder app)
     {
         // Unknown API routes must 404 rather than fall through to the SPA.
         app.Map("/api/{**path}", () => Results.NotFound()).AllowAnonymous();

@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 /// <summary>Outbound network policy for feed and favicon HTTP clients (specs/07-extensibility.md §4).</summary>
 public sealed class OutboundNetworkOptions

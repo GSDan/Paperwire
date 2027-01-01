@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
 
-namespace RssToInstapaper.Client.Tests.Infrastructure;
+namespace Paperwire.Client.Tests.Infrastructure;
 
 /// <summary>Answers every request with a canned response and records what was asked.</summary>
 public sealed class StubHttpHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler

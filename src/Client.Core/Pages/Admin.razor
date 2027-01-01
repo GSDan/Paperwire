@@ -1,15 +1,15 @@
 @page "/admin"
 @attribute [Authorize(Roles = Roles.Admin)]
 @using System.Globalization
-@using RssToInstapaper.Client.Forms
-@using RssToInstapaper.Client.Http
-@using RssToInstapaper.Shared.Contracts
+@using Paperwire.Client.Forms
+@using Paperwire.Client.Http
+@using Paperwire.Shared.Contracts
 @inject HttpClient Http
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
 @inject IClientUiExtensions UiExtensions
 
-<PageTitle>Admin - RSS to Instapaper</PageTitle>
+<PageTitle>Admin - @UiExtensions.AppName</PageTitle>
 
 <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-4">Admin</MudText>
 
@@ -248,7 +248,7 @@ else
         var copied = false;
         try
         {
-            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/RssToInstapaper.Client.Core/js/clipboard.js");
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Paperwire.Client.Core/js/clipboard.js");
             copied = await module.InvokeAsync<bool>("copyText", _inviteLink);
         }
         catch (JSException)

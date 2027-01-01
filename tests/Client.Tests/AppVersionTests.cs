@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Client.Tests;
+namespace Paperwire.Client.Tests;
 
 public sealed class AppVersionTests
 {

@@ -5,10 +5,10 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Security;
+namespace Paperwire.Server.Tests.Security;
 
 /// <summary>
 /// Forwarded headers, auth rate limiting and response headers (specs/01-architecture-srs.md §2).

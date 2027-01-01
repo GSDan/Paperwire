@@ -1,14 +1,14 @@
 using System.Security.Cryptography;
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Configuration;
-using RssToInstapaper.Server.Security;
+using Paperwire.Server.Configuration;
+using Paperwire.Server.Security;
 
-namespace RssToInstapaper.Server.Tests.Security;
+namespace Paperwire.Server.Tests.Security;
 
 /// <summary>specs/05-testing-strategy.md Module D.</summary>
 public sealed class TokenEncryptionServiceTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "rss-to-instapaper-tests", Guid.NewGuid().ToString("N"));
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "paperwire-tests", Guid.NewGuid().ToString("N"));
 
     [Theory]
     [InlineData("instapaper-access-token-0123456789abcdef")]

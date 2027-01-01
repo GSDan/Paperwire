@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary>
 /// Optional provider for a user's friendly display name returned on <c>GET /api/auth/me</c>

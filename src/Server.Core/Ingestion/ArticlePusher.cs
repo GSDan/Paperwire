@@ -1,13 +1,13 @@
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 public enum PushOutcome
 {

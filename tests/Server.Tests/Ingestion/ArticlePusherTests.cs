@@ -2,10 +2,10 @@ using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Tests.Ingestion;
+namespace Paperwire.Server.Tests.Ingestion;
 
 public sealed class ArticlePusherTests : IngestionTestBase
 {
@@ -100,7 +100,7 @@ public sealed class ArticlePusherTests : IngestionTestBase
 
         await Bookmarks.DidNotReceiveWithAnyArgs().AddAsync(default!, default!, default);
         Load(id).Status.Should().Be(SyncStatus.Pending);
-        LoadUser().InstapaperBlockedReason.Should().Be(RssToInstapaper.Server.Ingestion.ArticlePusher.UnreadableTokenReason);
+        LoadUser().InstapaperBlockedReason.Should().Be(Paperwire.Server.Ingestion.ArticlePusher.UnreadableTokenReason);
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public sealed class ArticlePusherTests : IngestionTestBase
     [InlineData("Patrick Klepek", "", "Patrick Klepek")]
     [InlineData(null, "", null)]
     public void FormatAuthor_CombinesAuthorsAndFeedTitle(string? authors, string? feedTitle, string? expected) =>
-        RssToInstapaper.Server.Ingestion.ArticlePusher.FormatAuthor(authors, feedTitle).Should().Be(expected);
+        Paperwire.Server.Ingestion.ArticlePusher.FormatAuthor(authors, feedTitle).Should().Be(expected);
 
     [Fact]
     public async Task Push_ImageFallback_PrefersArticleImageOverFeedImageAndFavicon()
@@ -156,7 +156,7 @@ public sealed class ArticlePusherTests : IngestionTestBase
             await db.SaveChangesAsync();
         }
         Favicons.GetAsync(default!, default).ReturnsForAnyArgs(
-            new RssToInstapaper.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
+            new Paperwire.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
         AddArticle(a => a.ImageUrl = "https://blog.example.com/article.jpg");
 
         await PushAsync();
@@ -176,7 +176,7 @@ public sealed class ArticlePusherTests : IngestionTestBase
             await db.SaveChangesAsync();
         }
         Favicons.GetAsync(default!, default).ReturnsForAnyArgs(
-            new RssToInstapaper.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
+            new Paperwire.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
         AddArticle();
 
         await PushAsync();
@@ -191,7 +191,7 @@ public sealed class ArticlePusherTests : IngestionTestBase
     public async Task Push_ImageFallback_UsesFaviconWhenNeitherArticleNorFeedHasImage()
     {
         Favicons.GetAsync(default!, default).ReturnsForAnyArgs(
-            new RssToInstapaper.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
+            new Paperwire.Server.Feeds.Favicon([1], "image/png", new Uri("https://feeds.example.com/favicon.ico")));
         AddArticle();
 
         await PushAsync();

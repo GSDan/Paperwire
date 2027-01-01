@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.DataProtection;
 
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 /// <summary>
 /// The OAuth <c>state</c> (specs/01-architecture-srs.md §5.1): a random value kept in a short-lived, HttpOnly,
@@ -11,10 +11,10 @@ namespace RssToInstapaper.Server.Instapaper;
 /// </summary>
 internal sealed class OAuthStateCookie(IDataProtectionProvider provider, TimeProvider clock)
 {
-    public const string CookieName = ".RssToInstapaper.OAuthState";
+    public const string CookieName = ".Paperwire.OAuthState";
     public static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(10);
 
-    private readonly IDataProtector _protector = provider.CreateProtector("RssToInstapaper.OAuthState.v1");
+    private readonly IDataProtector _protector = provider.CreateProtector("Paperwire.OAuthState.v1");
 
     /// <summary>Creates a state, sets the cookie, and returns the value to send to Instapaper.</summary>
     public string Issue(HttpContext context, Guid userId)

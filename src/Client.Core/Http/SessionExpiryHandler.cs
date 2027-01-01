@@ -1,7 +1,7 @@
 using System.Net;
-using RssToInstapaper.Client.Auth;
+using Paperwire.Client.Auth;
 
-namespace RssToInstapaper.Client.Http;
+namespace Paperwire.Client.Http;
 
 /// <summary>
 /// Turns a <c>401</c> from the API into "the session has ended" (specs/04-ui-ux-blazor.md: on 401 the client goes

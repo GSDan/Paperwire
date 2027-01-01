@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Persistence.Entities;
+namespace Paperwire.Server.Persistence.Entities;
 
 public class InviteToken
 {

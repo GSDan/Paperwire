@@ -7,13 +7,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Server.Tests.Ingestion;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Server.Tests.Ingestion;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 /// <summary>Feed limits, pausing, and manual sync policies (specs/07-extensibility.md §3, specs/05-testing-strategy.md Module M).</summary>
 public sealed class FeedLimitsTests

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Antiforgery;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>
 /// Anti-forgery for <c>/api/*</c>. The built-in <c>UseAntiforgery()</c> only covers form-bound endpoints,

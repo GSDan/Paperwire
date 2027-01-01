@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace RssToInstapaper.Server.Persistence;
+namespace Paperwire.Server.Persistence;
 
 /// <summary>
 /// Used by <c>dotnet ef</c> so migrations can be generated without starting the web host

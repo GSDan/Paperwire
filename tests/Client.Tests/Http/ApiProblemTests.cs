@@ -1,8 +1,8 @@
 using System.Net;
-using RssToInstapaper.Client.Http;
-using RssToInstapaper.Client.Tests.Infrastructure;
+using Paperwire.Client.Http;
+using Paperwire.Client.Tests.Infrastructure;
 
-namespace RssToInstapaper.Client.Tests.Http;
+namespace Paperwire.Client.Tests.Http;
 
 public sealed class ApiProblemTests
 {
@@ -29,7 +29,7 @@ public sealed class ApiProblemTests
     public async Task ReadAsync_AntiforgeryProblem_IsRecognised()
     {
         using var response = StubHttpHandler.Response(
-            """{"type":"urn:rss-to-instapaper:antiforgery","title":"Invalid anti-forgery token","status":400}""",
+            """{"type":"urn:paperwire:antiforgery","title":"Invalid anti-forgery token","status":400}""",
             HttpStatusCode.BadRequest, "application/problem+json");
 
         var problem = await ApiProblem.ReadAsync(response);

@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary>Named authorization policies (registered in <see cref="AppIdentityServiceCollectionExtensions"/>).</summary>
 public static class AuthorizationPolicies

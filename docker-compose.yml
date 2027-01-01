@@ -1,7 +1,7 @@
 services:
-  rss-to-instapaper:
-    image: gsdan/rss-to-instapaper:latest
-    container_name: rss-to-instapaper
+  paperwire:
+    image: gsdan/paperwire:latest
+    container_name: paperwire
     restart: unless-stopped
     ports:
       # HOST:CONTAINER. To serve on another port, change only the left number (e.g. "9090:8080").

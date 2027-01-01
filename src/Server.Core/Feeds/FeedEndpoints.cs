@@ -1,12 +1,12 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 /// <summary>Feed management (specs/03-api-contracts.md §4). Every query is filtered by the caller's user id.</summary>
 public static class FeedEndpoints

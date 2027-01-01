@@ -2,7 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Caching.Memory;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 public sealed record Favicon(byte[] Data, string ContentType, Uri Url);
 

@@ -5,13 +5,13 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Identity;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Identity;
+namespace Paperwire.Server.Tests.Identity;
 
 /// <summary><c>/api/auth/*</c> (specs/03-api-contracts.md §1). Fresh provisioned host per test.</summary>
 public sealed class AuthEndpointsTests : IAsyncLifetime, IDisposable

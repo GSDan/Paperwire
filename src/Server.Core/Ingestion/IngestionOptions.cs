@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>Background ingestion settings, bound from <c>Ingestion</c> (specs/01-architecture-srs.md §3).</summary>
 public sealed class IngestionOptions

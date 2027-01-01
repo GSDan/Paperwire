@@ -11,19 +11,19 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests;
+namespace Paperwire.Server.Tests;
 
 /// <summary>Verifies Server.Core host composition, TryAdd override precedence, and non-/api/* webhook boundary (specs/07-extensibility.md §2).</summary>
 public sealed class HostCompositionTests : IAsyncLifetime
 {
     private readonly SqliteConnection _connection = new(SqliteTestDatabase.ConnectionString);
-    private readonly string _dataDir = Path.Combine(Path.GetTempPath(), "rss-to-instapaper-tests", Guid.NewGuid().ToString("N"));
+    private readonly string _dataDir = Path.Combine(Path.GetTempPath(), "paperwire-tests", Guid.NewGuid().ToString("N"));
     private WebApplication _app = null!;
 
     private sealed class CustomFeedLimitsService : IFeedLimitsService
@@ -41,9 +41,9 @@ public sealed class HostCompositionTests : IAsyncLifetime
             ["Storage:DataDirectory"] = _dataDir,
         });
 
-        // Register a custom policy BEFORE AddRssToInstapaperCore to prove TryAdd* preserves host overrides.
+        // Register a custom policy BEFORE AddPaperwireCore to prove TryAdd* preserves host overrides.
         builder.Services.AddScoped<IFeedLimitsService, CustomFeedLimitsService>();
-        builder.Services.AddRssToInstapaperCore(builder.Configuration, builder.Environment, options =>
+        builder.Services.AddPaperwireCore(builder.Configuration, builder.Environment, options =>
         {
             options.ConfigureAuth = auth =>
             {
@@ -69,13 +69,13 @@ public sealed class HostCompositionTests : IAsyncLifetime
             await db.SaveChangesAsync();
         }
 
-        _app.UseRssToInstapaperCoreMiddleware();
-        _app.MapRssToInstapaperCoreEndpoints(mapStaticAssets: false);
+        _app.UsePaperwireCoreMiddleware();
+        _app.MapPaperwireCoreEndpoints(mapStaticAssets: false);
 
         // External machine-to-machine callback mounted outside /api/* (specs/07-extensibility.md §2.2).
         _app.MapPost("/webhooks/test", () => Results.Ok(new { received = true })).AllowAnonymous();
 
-        _app.MapRssToInstapaperFallback();
+        _app.MapPaperwireFallback();
         await _app.StartAsync();
     }
 

@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.DataProtection;
-using RssToInstapaper.Server.Configuration;
+using Paperwire.Server.Configuration;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 public static class EncryptionServiceCollectionExtensions
 {
     // Must stay stable across releases: it isolates the key ring, and changing it orphans every stored secret.
-    public const string ApplicationName = "RssToInstapaperApp";
+    public const string ApplicationName = "PaperwireApp";
 
     /// <summary>
     /// Configures DataProtection with its key ring persisted to <see cref="StorageOptions.KeysDirectory"/>

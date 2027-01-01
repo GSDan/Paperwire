@@ -1,8 +1,8 @@
-using RssToInstapaper.Client.Feeds;
-using RssToInstapaper.Client.Forms;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Client.Feeds;
+using Paperwire.Client.Forms;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Tests.Feeds;
+namespace Paperwire.Client.Tests.Feeds;
 
 public sealed class ToastServiceTests
 {

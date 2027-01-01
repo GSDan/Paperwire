@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Provisioning;
+namespace Paperwire.Client.Provisioning;
 
 /// <summary>
 /// Form model for the first-run wizard. Client-side rules give fast feedback only; the server

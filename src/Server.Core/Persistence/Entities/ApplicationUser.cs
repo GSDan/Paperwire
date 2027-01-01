@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace RssToInstapaper.Server.Persistence.Entities;
+namespace Paperwire.Server.Persistence.Entities;
 
 public enum UserRole { Admin = 1, User = 2 }
 

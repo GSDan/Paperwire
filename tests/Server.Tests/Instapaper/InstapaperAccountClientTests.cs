@@ -2,9 +2,9 @@ using System.Net;
 using System.Text;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Instapaper;
+using Paperwire.Server.Instapaper;
 
-namespace RssToInstapaper.Server.Tests.Instapaper;
+namespace Paperwire.Server.Tests.Instapaper;
 
 public sealed class InstapaperAccountClientTests
 {

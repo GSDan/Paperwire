@@ -10,7 +10,7 @@ General conventions:
 - **Anti-forgery** (full design in `01-architecture-srs.md` §2):
   - Every `POST`/`PUT`/`PATCH`/`DELETE` under `/api/*` must send the `XSRF-TOKEN` cookie value in an `X-XSRF-TOKEN` header. This applies to `[Anonymous]` routes too.
   - Any `GET /api/*` response refreshes the `XSRF-TOKEN` cookie for the current user. Endpoints that sign a user in or out return a fresh token in the same response.
-  - A missing, stale or invalid token returns `400` `application/problem+json` with `"type": "urn:rss-to-instapaper:antiforgery"`, which is distinct from validation failures. The shared constants are in `RssToInstapaper.Shared.Contracts.AntiforgeryContract`.
+  - A missing, stale or invalid token returns `400` `application/problem+json` with `"type": "urn:paperwire:antiforgery"`, which is distinct from validation failures. The shared constants are in `Paperwire.Shared.Contracts.AntiforgeryContract`.
 - **Authorization is deny-by-default:** routes not marked `[Anonymous]` require a signed-in user, and `[Admin]` routes use the `AuthorizationPolicies.Admin` policy. Unauthenticated calls get `401` and non-admins get `403`, never a redirect.
 - **Rate-limited routes** (`[RateLimited]`) allow 10 requests per client IP per minute by default and answer `429` with `Retry-After` beyond that.
 - Status precedence when several apply: `428` (unprovisioned) → `401`/`403` (auth) → `429` (rate limit) → `400` anti-forgery → `400` body binding and validation → endpoint result.
@@ -166,7 +166,7 @@ Field rules:
 - `instapaperClientId`: blank **disables OAuth** and clears the stored secret.
 - `instapaperClientSecret`: null or blank keeps the stored secret. A new value is encrypted before storage.
 - An ID requires a secret: either one already stored or one in the request. A secret without an ID is rejected.
-- `publicBaseUrl`: blank clears it. Otherwise it is normalised and validated like bootstrap (bare http(s) origin; `RssToInstapaper.Shared.Contracts.PublicBaseUrl`).
+- `publicBaseUrl`: blank clears it. Otherwise it is normalised and validated like bootstrap (bare http(s) origin; `Paperwire.Shared.Contracts.PublicBaseUrl`).
 - Nothing is changed when validation fails.
 ```json
 // Request
@@ -185,7 +185,7 @@ Field rules:
 See `01-architecture-srs.md` §5 for the full flow.
 
 ### `GET /api/instapaper/connect` [Authorize]
-Browser navigation (not XHR). Sets the data-protected `state` cookie (`.RssToInstapaper.OAuthState`: HttpOnly, `SameSite=Lax`, path `/api/instapaper`, 10 minutes, bound to the user id) and responds `302` to `https://www.instapaper.com/oauth2/authorize`. Returns `302 /settings?instapaper=error&reason=not_configured` if OAuth is not configured. The Instapaper origin is configurable via `Instapaper:BaseUrl`.
+Browser navigation (not XHR). Sets the data-protected `state` cookie (`.Paperwire.OAuthState`: HttpOnly, `SameSite=Lax`, path `/api/instapaper`, 10 minutes, bound to the user id) and responds `302` to `https://www.instapaper.com/oauth2/authorize`. Returns `302 /settings?instapaper=error&reason=not_configured` if OAuth is not configured. The Instapaper origin is configurable via `Instapaper:BaseUrl`.
 
 ### `GET /api/instapaper/callback` [Authorize]
 Query: `code`, `state` (or `error`, `error_description`, `state`). Validates state, exchanges the code server-side, stores the encrypted token. Responds `302` to `/settings?instapaper=connected` or `/settings?instapaper=error&reason=<code>`.
@@ -239,7 +239,7 @@ Inspects an RSS URL in real time prior to creation.
   "warning": "This feed does not provide full HTML content in <content:encoded> nodes. Articles will be ingested as summaries unless URL fallback is enabled."
 }
 // 400 Bad Request (ValidationProblemDetails) for an invalid URL or backfill, or if the caller already has this feed (key `feedUrl`); nothing is fetched
-// 409 Conflict (ProblemDetails, type: "urn:rss-to-instapaper:feed-limit") if the caller is already at MaxActiveFeeds; nothing is fetched
+// 409 Conflict (ProblemDetails, type: "urn:paperwire:feed-limit") if the caller is already at MaxActiveFeeds; nothing is fetched
 // 422 Unprocessable Entity if the URL can't be fetched or parsed: { "error": "…" }
 ```
 Duplicates are detected on the normalised URL (scheme and host case, default port and fragment are ignored; path and query, which may hold a private token, are compared exactly). Only the caller's own, non-deleted feeds count. Another user's feed with the same URL, or a feed the caller deleted, is not a duplicate.
@@ -262,7 +262,7 @@ Adds the feed and reads it straight away, before responding, so its articles can
 }
 // Response: 201 Created (Location: /api/feeds/{id}, body: FeedSummaryDto as in GET /api/feeds)
 //         | 400 Bad Request (validation, pollIntervalMinutes outside user's allowed range, or a duplicate of one of the caller's feeds on key `feedUrl`; same rule as inspect)
-//         | 409 Conflict (ProblemDetails, type: "urn:rss-to-instapaper:feed-limit") if the caller is already at MaxActiveFeeds (checked for both new feeds and soft-delete revivals)
+//         | 409 Conflict (ProblemDetails, type: "urn:paperwire:feed-limit") if the caller is already at MaxActiveFeeds (checked for both new feeds and soft-delete revivals)
 ```
 
 ### `GET /api/feeds` [Authorize]
@@ -302,14 +302,14 @@ The favicon of the site that hosts the feed. Response: `200 OK` with the image (
 ### `POST /api/feeds/{id}/sync` [Authorize]
 Schedules a manual sync: the feed becomes due, so the worker polls it at its next tick (within a minute). Does nothing while the feed is already syncing or already due.
 - Returns `409 Conflict` (`{ "error": "…" }`) if the feed is paused.
-- Enforces the caller's `IFeedLimitsService` manual-sync policy (`07-extensibility.md` §3.3): returns `403 Forbidden` (`type: "urn:rss-to-instapaper:manual-sync-disabled"`) when manual sync is disabled, or `429 Too Many Requests` (`type: "urn:rss-to-instapaper:manual-sync-cooldown"`, with `Retry-After`) when `lastPolledUtc` is within `ManualSyncCooldown`.
+- Enforces the caller's `IFeedLimitsService` manual-sync policy (`07-extensibility.md` §3.3): returns `403 Forbidden` (`type: "urn:paperwire:manual-sync-disabled"`) when manual sync is disabled, or `429 Too Many Requests` (`type: "urn:paperwire:manual-sync-cooldown"`, with `Retry-After`) when `lastPolledUtc` is within `ManualSyncCooldown`.
 - Response: `202 Accepted` with the `FeedSummaryDto` | `403` | `404` | `409` | `429`.
 
 ### `POST /api/feeds/{id}/pause` [Authorize]
 Pauses scheduled polling and background article pushes for the feed (`IsPaused = true`). Idempotent. Paused feeds remain visible and editable, and do not count toward `MaxActiveFeeds`. Response: `200 OK` (`FeedSummaryDto`) | `404`.
 
 ### `POST /api/feeds/{id}/resume` [Authorize]
-Resumes a paused feed (`IsPaused = false`). Idempotent when already active. When paused and `MaxActiveFeeds` is set, atomically checks that the caller is below `MaxActiveFeeds`; otherwise returns `409 Conflict` (`ProblemDetails`, `type: "urn:rss-to-instapaper:feed-limit"`). Response: `200 OK` (`FeedSummaryDto`) | `404` | `409`.
+Resumes a paused feed (`IsPaused = false`). Idempotent when already active. When paused and `MaxActiveFeeds` is set, atomically checks that the caller is below `MaxActiveFeeds`; otherwise returns `409 Conflict` (`ProblemDetails`, `type: "urn:paperwire:feed-limit"`). Response: `200 OK` (`FeedSummaryDto`) | `404` | `409`.
 
 `FeedSummaryDto.syncState` (string): `Idle`, `Scheduled` (due at the next tick, whether from a manual sync or a new feed) or `Syncing` (tracked in memory by `FeedSyncTracker`). A feed stays `Syncing` for the whole tick (poll, article pushes and health refresh), so clients see the new timestamps, counts and health together once it returns to `Idle`.
 

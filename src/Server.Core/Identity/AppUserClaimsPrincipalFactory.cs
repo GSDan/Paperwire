@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary>
 /// Emits <see cref="ApplicationUser.Role"/> as a <see cref="ClaimTypes.Role"/> claim at sign-in

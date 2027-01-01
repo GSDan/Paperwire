@@ -1,9 +1,9 @@
 using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Users;
+namespace Paperwire.Server.Users;
 
 /// <summary>
 /// Invite token format and hashing (specs/02-data-models.md InviteToken). Tokens are 256 bits from a CSPRNG,

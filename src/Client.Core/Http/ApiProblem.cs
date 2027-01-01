@@ -1,8 +1,8 @@
 using System.Net.Http.Json;
 using System.Text.Json;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Http;
+namespace Paperwire.Client.Http;
 
 /// <summary>
 /// RFC 7807 problem details as returned by the API (specs/03-api-contracts.md). <see cref="Errors"/> is

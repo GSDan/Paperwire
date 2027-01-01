@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Antiforgery;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>
 /// Double-submit anti-forgery for the JSON API (specs/01-architecture-srs.md §2 "Anti-Forgery").
@@ -17,7 +17,7 @@ public static class AntiforgeryServiceCollectionExtensions
 {
     public const string HeaderName = AntiforgeryContract.HeaderName;
     public const string RequestTokenCookieName = AntiforgeryContract.RequestTokenCookieName;
-    public const string CookieTokenName = ".RssToInstapaper.Antiforgery";
+    public const string CookieTokenName = ".Paperwire.Antiforgery";
 
     public static IServiceCollection AddApiAntiforgery(this IServiceCollection services)
     {

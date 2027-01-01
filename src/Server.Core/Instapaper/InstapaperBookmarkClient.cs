@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 /// <summary>How the ingestion worker reacts to a failed push (specs/01-architecture-srs.md §4).</summary>
 public enum InstapaperErrorCategory

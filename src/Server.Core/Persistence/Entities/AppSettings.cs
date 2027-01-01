@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Persistence.Entities;
+namespace Paperwire.Server.Persistence.Entities;
 
 /// <summary>Singleton row (<see cref="Id"/> is always <see cref="SingletonId"/>).</summary>
 public class AppSettings

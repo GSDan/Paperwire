@@ -1,8 +1,9 @@
 @page "/not-found"
 @layout MainLayout
 @attribute [AllowAnonymous]
+@inject IClientUiExtensions UiExtensions
 
-<PageTitle>Not Found - RSS to Instapaper</PageTitle>
+<PageTitle>Not Found - @UiExtensions.AppName</PageTitle>
 
 <MudCard Elevation="0" Class="ei-card mx-auto mt-4" Style="width: 100%; max-width: 32rem">
     <MudCardContent Class="pa-5 pa-sm-6" Style="text-align: center">

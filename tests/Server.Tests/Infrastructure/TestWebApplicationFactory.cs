@@ -8,14 +8,14 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NSubstitute;
-using RssToInstapaper.Server.Feeds;
+using Paperwire.Server.Feeds;
 using Microsoft.Extensions.Hosting;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Tests.Infrastructure;
+namespace Paperwire.Server.Tests.Infrastructure;
 
 /// <summary>
 /// Hosts the real server with its data directory (DataProtection keys) redirected to a throwaway temp folder
@@ -32,7 +32,7 @@ public sealed class TestWebApplicationFactory : WebApplicationFactory<Program>
         _configureServices = configureServices;
 
     public string DataDirectory { get; } =
-        Path.Combine(Path.GetTempPath(), "rss-to-instapaper-tests", Guid.NewGuid().ToString("N"));
+        Path.Combine(Path.GetTempPath(), "paperwire-tests", Guid.NewGuid().ToString("N"));
 
     /// <summary>Stands in for Instapaper's token endpoint, so no test ever touches the network.</summary>
     public IInstapaperOAuthClient OAuthClient { get; } = Substitute.For<IInstapaperOAuthClient>();

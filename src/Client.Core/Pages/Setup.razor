@@ -2,28 +2,19 @@
 @layout CenteredLayout
 @attribute [AllowAnonymous]
 @using System.Net
-@using RssToInstapaper.Client.Http
-@using RssToInstapaper.Client.Provisioning
+@using Paperwire.Client.Http
+@using Paperwire.Client.Provisioning
 @inject HttpClient Http
 @inject ProvisioningState Provisioning
 @inject ApiAuthenticationStateProvider Auth
 @inject NavigationManager Navigation
 @inject IClientUiExtensions UiExtensions
 
-<PageTitle>Setup - RSS to Instapaper</PageTitle>
+<PageTitle>Setup - @UiExtensions.AppName</PageTitle>
 
-<div class="d-inline-flex align-center gap-2 mb-4">
-    <span class="ei-brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            <path d="M9 11a3 3 0 0 1 3 3" />
-            <path d="M9 8a6 6 0 0 1 6 6" />
-        </svg>
-    </span>
-    <span class="app-bar-title">RSS to Instapaper</span>
-</div>
+<BrandLockup Class="mb-4" />
 
-<MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-1">Welcome to RSS to Instapaper</MudText>
+<MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-1">Welcome to @UiExtensions.AppName</MudText>
 <MudText Typo="Typo.body2" Class="mb-4" Style="color: var(--ei-ink-muted)">Create the administrator account to finish setting up this instance.</MudText>
 
 @if (_alreadyProvisioned)

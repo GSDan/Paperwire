@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Client.Feeds;
+namespace Paperwire.Client.Feeds;
 
 /// <summary>Informal relative times such as "2 hours ago" or "in a few seconds".</summary>
 public static class RelativeTime

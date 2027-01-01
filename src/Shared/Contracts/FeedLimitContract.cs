@@ -1,11 +1,11 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary>ProblemDetails <c>type</c> values for feed-limit rejections (specs/07-extensibility.md §3.3).</summary>
 public static class FeedLimitContract
 {
-    public const string FeedLimitProblemType = "urn:rss-to-instapaper:feed-limit";
-    public const string ManualSyncDisabledProblemType = "urn:rss-to-instapaper:manual-sync-disabled";
-    public const string ManualSyncCooldownProblemType = "urn:rss-to-instapaper:manual-sync-cooldown";
+    public const string FeedLimitProblemType = "urn:paperwire:feed-limit";
+    public const string ManualSyncDisabledProblemType = "urn:paperwire:manual-sync-disabled";
+    public const string ManualSyncCooldownProblemType = "urn:paperwire:manual-sync-cooldown";
 }
 
 /// <summary>Effective feed limits for the signed-in user, exposed on <c>GET /api/auth/me</c> (specs/07-extensibility.md §3.4).</summary>

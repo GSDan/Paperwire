@@ -1,15 +1,15 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Tests.Infrastructure;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Server.Tests.Infrastructure;
 
-namespace RssToInstapaper.Server.Tests.Ingestion;
+namespace Paperwire.Server.Tests.Ingestion;
 
 public sealed class FakeClock(DateTime startUtc) : TimeProvider
 {

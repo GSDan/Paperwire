@@ -1,6 +1,6 @@
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 public sealed class BackfillTests
 {

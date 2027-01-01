@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Options;
 
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 public enum TokenCheckOutcome
 {

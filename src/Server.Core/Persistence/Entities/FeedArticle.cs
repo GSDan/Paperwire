@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Persistence.Entities;
+namespace Paperwire.Server.Persistence.Entities;
 
 public enum SyncStatus { SkippedBacklog = 1, Pending = 2, Pushed = 3, Failed = 4 }
 public enum DeliveryMethod { None = 0, DirectContent = 1, UrlScrapeFallback = 2 }

@@ -1,6 +1,6 @@
-using RssToInstapaper.Client.Feeds;
+using Paperwire.Client.Feeds;
 
-namespace RssToInstapaper.Client.Tests.Forms;
+namespace Paperwire.Client.Tests.Forms;
 
 public sealed class RelativeTimeTests
 {

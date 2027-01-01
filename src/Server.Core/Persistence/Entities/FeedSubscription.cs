@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Persistence.Entities;
+namespace Paperwire.Server.Persistence.Entities;
 
 public enum FeedHealthStatus { Healthy = 1, Warning = 2, Error = 3 }
 

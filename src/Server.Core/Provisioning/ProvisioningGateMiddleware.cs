@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Provisioning;
+namespace Paperwire.Server.Provisioning;
 
 /// <summary>
 /// While the instance is unprovisioned, every API route except <c>/api/bootstrap/*</c> returns

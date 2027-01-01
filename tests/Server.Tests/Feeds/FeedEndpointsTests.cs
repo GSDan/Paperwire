@@ -5,15 +5,15 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Instapaper;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Instapaper;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Security;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 /// <summary>Feed endpoints (specs/03-api-contracts.md §4).</summary>
 public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
@@ -433,9 +433,9 @@ public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var now = DateTime.UtcNow;
         db.FeedArticles.AddRange(
-            new RssToInstapaper.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "Old", ArticleUrl = "https://blog.example.com/old", Title = "Old", PublishedUtc = now.AddDays(-3), Status = RssToInstapaper.Server.Persistence.Entities.SyncStatus.Pushed },
-            new RssToInstapaper.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "New", ArticleUrl = "https://blog.example.com/new", Title = "New", PublishedUtc = now.AddDays(-1), Status = RssToInstapaper.Server.Persistence.Entities.SyncStatus.Failed, LastErrorMessage = "boom" },
-            new RssToInstapaper.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "Backlog", ArticleUrl = "https://blog.example.com/backlog", Title = "Backlog", PublishedUtc = now.AddDays(-9), Status = RssToInstapaper.Server.Persistence.Entities.SyncStatus.SkippedBacklog });
+            new Paperwire.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "Old", ArticleUrl = "https://blog.example.com/old", Title = "Old", PublishedUtc = now.AddDays(-3), Status = Paperwire.Server.Persistence.Entities.SyncStatus.Pushed },
+            new Paperwire.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "New", ArticleUrl = "https://blog.example.com/new", Title = "New", PublishedUtc = now.AddDays(-1), Status = Paperwire.Server.Persistence.Entities.SyncStatus.Failed, LastErrorMessage = "boom" },
+            new Paperwire.Server.Persistence.Entities.FeedArticle { FeedSubscriptionId = feedId, ArticleDeduplicationHash = "Backlog", ArticleUrl = "https://blog.example.com/backlog", Title = "Backlog", PublishedUtc = now.AddDays(-9), Status = Paperwire.Server.Persistence.Entities.SyncStatus.SkippedBacklog });
         await db.SaveChangesAsync();
     }
 
@@ -619,7 +619,7 @@ public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
         await db.SaveChangesAsync();
     }
 
-    private async Task<RssToInstapaper.Server.Persistence.Entities.FeedArticle> LoadArticleAsync(Guid articleId)
+    private async Task<Paperwire.Server.Persistence.Entities.FeedArticle> LoadArticleAsync(Guid articleId)
     {
         await using var scope = _factory.Services.CreateAsyncScope();
         return await scope.ServiceProvider.GetRequiredService<AppDbContext>().FeedArticles.AsNoTracking().SingleAsync(a => a.Id == articleId);
@@ -649,7 +649,7 @@ public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
         result.LastErrorMessage.Should().BeNull();
         await _factory.BookmarkClient.Received(1).AddAsync("token", Arg.Any<BookmarkRequest>(), Arg.Any<CancellationToken>());
         var stored = await LoadArticleAsync(id);
-        stored.Status.Should().Be(RssToInstapaper.Server.Persistence.Entities.SyncStatus.Pushed);
+        stored.Status.Should().Be(Paperwire.Server.Persistence.Entities.SyncStatus.Pushed);
         stored.InstapaperBookmarkId.Should().Be(77);
     }
 
@@ -722,7 +722,7 @@ public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
         response.StatusCode.Should().Be(HttpStatusCode.Conflict);
         (await response.Content.ReadAsStringAsync()).Should().Contain("\"error\"");
         await _factory.BookmarkClient.DidNotReceiveWithAnyArgs().AddAsync(default!, default!, default);
-        (await LoadArticleAsync(id)).Status.Should().Be(RssToInstapaper.Server.Persistence.Entities.SyncStatus.SkippedBacklog);
+        (await LoadArticleAsync(id)).Status.Should().Be(Paperwire.Server.Persistence.Entities.SyncStatus.SkippedBacklog);
     }
 
     [Fact]
@@ -754,7 +754,7 @@ public sealed class FeedEndpointsTests : IAsyncLifetime, IDisposable
         (await SyncArticleAsync(_client, feed.Id, Guid.NewGuid())).StatusCode.Should().Be(HttpStatusCode.NotFound);
         (await SyncArticleAsync(_client, Guid.NewGuid(), id)).StatusCode.Should().Be(HttpStatusCode.NotFound);
         await _factory.BookmarkClient.DidNotReceiveWithAnyArgs().AddAsync(default!, default!, default);
-        (await LoadArticleAsync(id)).Status.Should().Be(RssToInstapaper.Server.Persistence.Entities.SyncStatus.SkippedBacklog);
+        (await LoadArticleAsync(id)).Status.Should().Be(Paperwire.Server.Persistence.Entities.SyncStatus.SkippedBacklog);
     }
 
     [Fact]

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using RssToInstapaper.Client.Provisioning;
+using Paperwire.Client.Provisioning;
 
-namespace RssToInstapaper.Client.Tests.Provisioning;
+namespace Paperwire.Client.Tests.Provisioning;
 
 public sealed class SetupModelTests
 {

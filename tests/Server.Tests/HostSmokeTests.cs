@@ -2,11 +2,11 @@ using System.Net;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Tests.Infrastructure;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Security;
+using Paperwire.Server.Tests.Infrastructure;
 
-namespace RssToInstapaper.Server.Tests;
+namespace Paperwire.Server.Tests;
 
 public sealed class HostSmokeTests : IClassFixture<TestWebApplicationFactory>
 {

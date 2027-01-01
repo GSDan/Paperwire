@@ -1,7 +1,7 @@
 using System.Text;
-using RssToInstapaper.Server.Feeds;
+using Paperwire.Server.Feeds;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 public sealed class FeedFetcherTests
 {

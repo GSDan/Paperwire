@@ -3,11 +3,11 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>Reads one feed and stores its new items (specs/01-architecture-srs.md §3 "Per-Poll Article Processing").</summary>
 public sealed partial class FeedPoller(

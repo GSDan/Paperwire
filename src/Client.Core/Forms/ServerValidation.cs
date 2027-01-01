@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Components.Forms;
-using RssToInstapaper.Client.Http;
+using Paperwire.Client.Http;
 
-namespace RssToInstapaper.Client.Forms;
+namespace Paperwire.Client.Forms;
 
 /// <summary>
 /// Shows server-side validation errors (<c>ValidationProblemDetails</c>, camelCase request fields) next to the

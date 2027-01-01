@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace RssToInstapaper.Client;
+namespace Paperwire.Client;
 
 /// <summary>Reads the client assembly version (populated from <c>APP_VERSION</c> in Docker releases).</summary>
 public static class AppVersion

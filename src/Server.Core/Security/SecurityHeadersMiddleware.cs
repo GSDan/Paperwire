@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>
 /// Baseline response hardening for every response (specs/01-architecture-srs.md §2 "Response Headers").

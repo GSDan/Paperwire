@@ -1,11 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Identity;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Users;
+namespace Paperwire.Server.Users;
 
 /// <summary><c>/api/admin</c> endpoints (specs/03-api-contracts.md §2). Admin role required for the whole group.</summary>
 public static class AdminEndpoints

@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Client.Auth;
+namespace Paperwire.Client.Auth;
 
 /// <summary>
 /// Signal from the HTTP pipeline that the server no longer recognises the session (an API call returned 401).

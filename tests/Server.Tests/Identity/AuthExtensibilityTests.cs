@@ -5,13 +5,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Identity;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Identity;
+namespace Paperwire.Server.Tests.Identity;
 
 /// <summary>Authentication, Identity composition, and display name seams (specs/07-extensibility.md §2.3, specs/05-testing-strategy.md Module M).</summary>
 public sealed class AuthExtensibilityTests

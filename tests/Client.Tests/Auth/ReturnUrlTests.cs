@@ -1,6 +1,6 @@
-using RssToInstapaper.Client.Auth;
+using Paperwire.Client.Auth;
 
-namespace RssToInstapaper.Client.Tests.Auth;
+namespace Paperwire.Client.Tests.Auth;
 
 public sealed class ReturnUrlTests
 {

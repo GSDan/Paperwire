@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Identity;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Provisioning;
+namespace Paperwire.Server.Provisioning;
 
 /// <summary>Validates and normalises a <see cref="BootstrapRequest"/>. Error keys match the camelCase JSON fields.</summary>
 internal static class BootstrapRequestValidator

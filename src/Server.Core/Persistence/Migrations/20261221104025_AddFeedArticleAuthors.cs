@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace RssToInstapaper.Server.Persistence.Migrations;
+namespace Paperwire.Server.Persistence.Migrations;
 
 /// <inheritdoc />
 public partial class _20261221104025_AddFeedArticleAuthors : Migration

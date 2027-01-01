@@ -2,7 +2,7 @@
 @attribute [AllowAnonymous]
 @inject IClientUiExtensions UiExtensions
 
-<PageTitle>About - RSS to Instapaper</PageTitle>
+<PageTitle>About - @UiExtensions.AppName</PageTitle>
 
 <AuthorizeView>
     <Authorized>
@@ -34,7 +34,11 @@ else
 <MudCard Elevation="0" Class="ei-card mb-4" Style="width: 100%; max-width: 42rem" aria-labelledby="project-heading">
     <MudCardContent Class="pa-5">
         <div class="d-flex flex-wrap align-center gap-2 mb-2">
-            <MudText Typo="Typo.h6" HtmlTag="h2" id="project-heading" Class="ei-serif">RSS to Instapaper</MudText>
+            <MudText Typo="Typo.h6" HtmlTag="h2" id="project-heading" Class="ei-serif">@UiExtensions.AppName</MudText>
+            @if (!string.IsNullOrWhiteSpace(UiExtensions.AppSubtitle))
+            {
+                <span class="ei-brand-subtitle">@UiExtensions.AppSubtitle</span>
+            }
             <span class="ei-pill ei-pill-outline ei-mono">Version @AppVersion.Current</span>
         </div>
         <MudText Typo="Typo.body1" Class="mb-2" Style="color: var(--ei-ink)">
@@ -55,7 +59,7 @@ else
     <MudCardContent Class="pa-5">
         <MudText Typo="Typo.h6" HtmlTag="h2" id="license-heading" Class="ei-serif mb-2">License (GNU AGPL-3.0-or-later)</MudText>
         <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink)">
-            RSS to Instapaper is free, open-source software licensed under the <strong>GNU Affero General Public License</strong>,
+            @UiExtensions.AppName is free, open-source software licensed under the <strong>GNU Affero General Public License</strong>,
             version 3, or (at your option) any later version (<code class="ei-mono">AGPL-3.0-or-later</code>).
         </MudText>
         <ul class="pl-5 mb-4" style="list-style: disc; color: var(--ei-ink)">

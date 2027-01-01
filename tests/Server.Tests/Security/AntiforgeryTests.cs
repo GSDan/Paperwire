@@ -2,11 +2,11 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Testing.Handlers;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Security;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Security;
+namespace Paperwire.Server.Tests.Security;
 
 /// <summary>
 /// specs/01-architecture-srs.md §2 "Anti-Forgery". Each test gets a fresh, unprovisioned host.

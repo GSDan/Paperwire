@@ -93,7 +93,7 @@ There is no single `ApiIntegrationTests` class: each scenario lives with the fea
 - **Scenarios:**
   1. `ApiGet_IssuesScriptReadableRequestTokenAndHttpOnlyCookieToken`: cookie names and flags per `01-architecture-srs.md` §2.
   2. `NonApiGet_DoesNotIssueTokens`.
-  3. `MutatingRequest_WithoutXsrfHeader_IsRejected`: `400` with problem `type` `urn:rss-to-instapaper:antiforgery`, and no side effects.
+  3. `MutatingRequest_WithoutXsrfHeader_IsRejected`: `400` with problem `type` `urn:paperwire:antiforgery`, and no side effects.
   4. `MutatingRequest_WithHeaderButNoCookieToken_IsRejected`: a replayed token without the HttpOnly cookie (the CSRF scenario).
   5. `MutatingRequest_WithTokenFromAnotherSession_IsRejected`.
   6. `MutatingRequest_WithTamperedToken_IsRejected`.
@@ -157,20 +157,20 @@ All core tests exercise extension seams with neutral configuration or test-only 
 - **Feed limits & pausing (`FeedLimitsTests`, `FeedEndpointsTests`, `FeedPollerTests`, `FeedPollingBackgroundServiceTests`):**
   1. Default `ConfiguredFeedLimitsService` returns unlimited (`MaxActiveFeeds = null`, `15..1440`, `AllowManualSync = true`, `ManualSyncCooldown = null`), and binds `Feeds:Limits` configuration overrides cleanly (clamping invalid bounds).
   2. `GET /api/auth/me` returns the caller's `feedLimits` from `IFeedLimitsService`.
-  3. `MaxActiveFeeds` enforcement: `POST /api/feeds` and `POST /api/feeds/inspect` return `409` (`urn:rss-to-instapaper:feed-limit`) once at capacity (without fetching on inspect); reviving a soft-deleted feed also checks `MaxActiveFeeds`; deleting or pausing a feed frees a slot.
+  3. `MaxActiveFeeds` enforcement: `POST /api/feeds` and `POST /api/feeds/inspect` return `409` (`urn:paperwire:feed-limit`) once at capacity (without fetching on inspect); reviving a soft-deleted feed also checks `MaxActiveFeeds`; deleting or pausing a feed frees a slot.
   4. `POST /api/feeds/{id}/pause` and `/resume`: pausing excludes the feed from `FeedPollingBackgroundService` polling and background pushes, keeps it visible and editable, and rejects `POST /api/feeds/{id}/sync` with `409`; resuming enforces `MaxActiveFeeds` (`409` when at capacity) and is idempotent when already active; cross-user pause/resume returns `404`.
   5. `MinPollIntervalMinutes` / `MaxPollIntervalMinutes`: `POST /api/feeds` and `PUT /api/feeds/{id}` return `400` on `pollIntervalMinutes` outside the caller's bounds; `FeedPoller` clamps `NextPollUtc` scheduling when an existing feed's stored interval is shorter than the user's current `MinPollIntervalMinutes`.
-  6. Manual sync limits: `AllowManualSync == false` returns `403` (`urn:rss-to-instapaper:manual-sync-disabled`); `ManualSyncCooldown` returns `429` (`urn:rss-to-instapaper:manual-sync-cooldown` with `Retry-After`) when `LastPolledUtc` is within the cooldown window and succeeds once elapsed.
+  6. Manual sync limits: `AllowManualSync == false` returns `403` (`urn:paperwire:manual-sync-disabled`); `ManualSyncCooldown` returns `429` (`urn:paperwire:manual-sync-cooldown` with `Retry-After`) when `LastPolledUtc` is within the cooldown window and succeeds once elapsed.
 - **Outbound network policy (`OutboundNetworkPolicyTests`):**
   1. With `BlockPrivateNetworks == false` (default), loopback test servers remain reachable.
   2. With `BlockPrivateNetworks == true`, private/loopback/link-local/CGNAT/ULA/IPv4-mapped-IPv6 addresses are rejected by the IP validator and `ConnectCallback`, surfacing as `FeedFetchException` in `FeedFetcher` and `null` in `FaviconService`.
 - **Client forms & limits (`AddFeedModelTests`, `EditFeedModelTests`):**
   1. Poll interval options filter to `MinPollIntervalMinutes..MaxPollIntervalMinutes` and pick a valid default when `MinPollIntervalMinutes > 60`.
   2. `EditFeedModel` clamps an out-of-range stored poll interval upward into the allowed range.
-- **Host composition smoke test:** a minimal host calling `AddRssToInstapaperCore`, overriding `IFeedLimitsService` via DI, and mapping an external non-`/api/*` endpoint verifies `TryAdd*` override precedence and confirms non-`/api/*` routes bypass `ApiAntiforgeryMiddleware` while `/api/*` routes remain protected.
+- **Host composition smoke test:** a minimal host calling `AddPaperwireCore`, overriding `IFeedLimitsService` via DI, and mapping an external non-`/api/*` endpoint verifies `TryAdd*` override precedence and confirms non-`/api/*` routes bypass `ApiAntiforgeryMiddleware` while `/api/*` routes remain protected.
 - **Authentication, display name & UI extension seams (`AuthExtensibilityTests`, `ClientUiExtensionsTests`, `SetupModelTests`, `UserFormsTests`):**
   1. Default `AllowEmailLogin == false`: email login returns `401`, username login succeeds, and `GET /api/auth/me` returns `displayName: null`.
   2. `AllowEmailLogin == true`: login resolves by email (case-insensitive) and falls back to username; unknown email, wrong password, and locked account return identical `401` ProblemDetails; bootstrap with an email identifier populates `Email` and sets `EmailConfirmed = true`; invite registration with an email identifier populates `Email`; `RequireUniqueEmail == true` rejects duplicate emails.
   3. `IUserDisplayNameProvider`: default returns `null`; custom DI override populates `MeResponse.DisplayName` (trimmed; whitespace-only becomes `null`).
-  4. `ConfigureIdentity` callback is invoked during `AddRssToInstapaperCore` (e.g., adding default token providers and generating a reset token).
+  4. `ConfigureIdentity` callback is invoked during `AddPaperwireCore` (e.g., adding default token providers and generating a reset token).
   5. `EmptyClientUiExtensions` defaults (`UseEmailLogin == false`, all `Type?` slots `null`), and `SetupModel`/`RegisterModel` validate email identifiers when `UseEmailLogin == true`.

@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 /// <summary>Instapaper API location, bound from <c>Instapaper</c>. Overridable so tests and mirrors can redirect it.</summary>
 public sealed class InstapaperOptions

@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RssToInstapaper.Server.Persistence;
+using Paperwire.Server.Persistence;
 
 #nullable disable
 
-namespace RssToInstapaper.Server.Persistence.Migrations;
+namespace Paperwire.Server.Persistence.Migrations;
 
 [DbContext(typeof(AppDbContext))]
 [Migration("20261223234932_AddFeedIsPaused")]
@@ -146,7 +146,7 @@ partial class _20261223234932_AddFeedIsPaused
                 b.ToTable("AspNetUserTokens");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.AppSettings", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.AppSettings", b =>
             {
                 b.Property<int>("Id")
                     .HasColumnType("INTEGER");
@@ -171,7 +171,7 @@ partial class _20261223234932_AddFeedIsPaused
                 b.ToTable("AppSettings");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.ApplicationUser", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -261,7 +261,7 @@ partial class _20261223234932_AddFeedIsPaused
                 b.ToTable("AspNetUsers");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.FeedArticle", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.FeedArticle", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -337,7 +337,7 @@ partial class _20261223234932_AddFeedIsPaused
                 b.ToTable("FeedArticles");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.FeedSubscription", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.FeedSubscription", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -403,7 +403,7 @@ partial class _20261223234932_AddFeedIsPaused
                 b.ToTable("FeedSubscriptions");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.InviteToken", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.InviteToken", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
@@ -449,7 +449,7 @@ partial class _20261223234932_AddFeedIsPaused
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", null)
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -458,7 +458,7 @@ partial class _20261223234932_AddFeedIsPaused
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", null)
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -473,7 +473,7 @@ partial class _20261223234932_AddFeedIsPaused
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", null)
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -482,16 +482,16 @@ partial class _20261223234932_AddFeedIsPaused
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", null)
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", null)
                     .WithMany()
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.FeedArticle", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.FeedArticle", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.FeedSubscription", "FeedSubscription")
+                b.HasOne("Paperwire.Server.Persistence.Entities.FeedSubscription", "FeedSubscription")
                     .WithMany("Articles")
                     .HasForeignKey("FeedSubscriptionId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -500,9 +500,9 @@ partial class _20261223234932_AddFeedIsPaused
                 b.Navigation("FeedSubscription");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.FeedSubscription", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.FeedSubscription", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", "User")
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", "User")
                     .WithMany("Feeds")
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
@@ -511,9 +511,9 @@ partial class _20261223234932_AddFeedIsPaused
                 b.Navigation("User");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.InviteToken", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.InviteToken", b =>
             {
-                b.HasOne("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", "CreatedByUser")
+                b.HasOne("Paperwire.Server.Persistence.Entities.ApplicationUser", "CreatedByUser")
                     .WithMany("CreatedInvites")
                     .HasForeignKey("CreatedByUserId")
                     .OnDelete(DeleteBehavior.Restrict)
@@ -522,14 +522,14 @@ partial class _20261223234932_AddFeedIsPaused
                 b.Navigation("CreatedByUser");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.ApplicationUser", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.ApplicationUser", b =>
             {
                 b.Navigation("CreatedInvites");
 
                 b.Navigation("Feeds");
             });
 
-        modelBuilder.Entity("RssToInstapaper.Server.Persistence.Entities.FeedSubscription", b =>
+        modelBuilder.Entity("Paperwire.Server.Persistence.Entities.FeedSubscription", b =>
             {
                 b.Navigation("Articles");
             });

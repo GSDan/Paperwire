@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace RssToInstapaper.Server.Configuration;
+namespace Paperwire.Server.Configuration;
 
 public static class StorageServiceCollectionExtensions
 {

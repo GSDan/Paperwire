@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary><c>POST /api/auth/login</c> request (specs/03-api-contracts.md §1).</summary>
 public sealed record LoginRequest

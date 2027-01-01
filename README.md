@@ -1,4 +1,4 @@
-# RSS to Instapaper Sync Appliance (SDD Project)
+# Paperwire (*for Instapaper*)
 
 A containerized, self-hosted .NET Blazor WebAssembly application designed to ingest personal RSS feeds and push articles directly into Instapaper accounts.
 
@@ -11,7 +11,7 @@ A containerized, self-hosted .NET Blazor WebAssembly application designed to ing
 - **Zero-Config Homelab Deployment:** Single Docker container running ASP.NET Core + Blazor WASM + SQLite with volume-persisted Data Protection encryption keys.
 
 ## Installation (Docker Compose)
-The image is published on Docker Hub as [`gsdan/rss-to-instapaper`](https://hub.docker.com/r/gsdan/rss-to-instapaper) for `linux/amd64` and `linux/arm64`.
+The image is published on Docker Hub as [`gsdan/paperwire`](https://hub.docker.com/r/gsdan/paperwire) for `linux/amd64` and `linux/arm64`.
 
 1. Copy [`docker-compose.yml`](docker-compose.yml) to your server.
 2. Create the data folder and give the container's user (UID 1654, non-root) ownership of it:

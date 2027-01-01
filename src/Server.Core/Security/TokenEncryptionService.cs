@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.DataProtection;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>
 /// Encrypts secrets stored in the database: users' Instapaper access tokens and the global
@@ -20,7 +20,7 @@ public interface ITokenEncryptionService
 internal sealed class TokenEncryptionService(IDataProtectionProvider provider) : ITokenEncryptionService
 {
     // Changing this string makes every stored secret unreadable.
-    internal const string Purpose = "RssToInstapaper.Secrets.v1";
+    internal const string Purpose = "Paperwire.Secrets.v1";
 
     private readonly IDataProtector _protector = provider.CreateProtector(Purpose);
 

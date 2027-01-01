@@ -1,6 +1,6 @@
-using RssToInstapaper.Client.Feeds;
+using Paperwire.Client.Feeds;
 
-namespace RssToInstapaper.Client.Tests.Feeds;
+namespace Paperwire.Client.Tests.Feeds;
 
 public sealed class RelativeTimeClockTests
 {

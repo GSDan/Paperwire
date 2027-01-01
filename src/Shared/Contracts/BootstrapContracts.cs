@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary><c>GET /api/bootstrap/status</c> response (specs/03-api-contracts.md §1).</summary>
 public sealed record BootstrapStatusResponse(bool IsProvisioned);

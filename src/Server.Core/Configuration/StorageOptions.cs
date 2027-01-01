@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Server.Configuration;
+namespace Paperwire.Server.Configuration;
 
 /// <summary>
 /// Location of persistent state: the SQLite database and the DataProtection key ring.

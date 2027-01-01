@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Persistence;
+using Paperwire.Server.Persistence;
 
-namespace RssToInstapaper.Server.Provisioning;
+namespace Paperwire.Server.Provisioning;
 
 /// <summary>
 /// Answers "has the first-run wizard been completed?" (specs/01-architecture-srs.md §2).

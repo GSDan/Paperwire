@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>Remembers which feeds the worker is polling right now, so the API can report "syncing". In memory only.</summary>
 public sealed class FeedSyncTracker

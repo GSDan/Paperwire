@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Identity;
-using RssToInstapaper.Server.Identity;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Identity;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Users;
+namespace Paperwire.Server.Users;
 
 /// <summary>Self-service account endpoints for the signed-in user (specs/03-api-contracts.md §2).</summary>
 public static class UserEndpoints

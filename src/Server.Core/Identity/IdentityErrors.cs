@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary>Maps Identity results onto request fields so forms can show errors next to the right input.</summary>
 internal static class IdentityErrors

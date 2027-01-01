@@ -1,10 +1,10 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Components.Forms;
-using RssToInstapaper.Client.Forms;
-using RssToInstapaper.Client.Http;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Client.Forms;
+using Paperwire.Client.Http;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Tests.Forms;
+namespace Paperwire.Client.Tests.Forms;
 
 public sealed class UserFormsTests
 {

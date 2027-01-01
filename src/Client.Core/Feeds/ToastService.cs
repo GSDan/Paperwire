@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Client.Feeds;
+namespace Paperwire.Client.Feeds;
 
 /// <summary>
 /// Short confirmation messages ("Feed added!"). Scoped, so a toast raised just before navigating

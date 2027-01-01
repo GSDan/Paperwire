@@ -1,6 +1,6 @@
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>Persisted retry schedule for transient push failures (specs/01-architecture-srs.md §4).</summary>
 public static class IngestionRetryPolicy

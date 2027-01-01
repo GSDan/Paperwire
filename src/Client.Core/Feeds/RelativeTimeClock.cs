@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Hosting;
 
-namespace RssToInstapaper.Client.Feeds;
+namespace Paperwire.Client.Feeds;
 
 /// <summary>
 /// App-wide client <see cref="IHostedService"/> that ticks every 30 seconds so

@@ -6,14 +6,14 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Server.Tests.Infrastructure;
-using RssToInstapaper.Server.Users;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Server.Tests.Infrastructure;
+using Paperwire.Server.Users;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Users;
+namespace Paperwire.Server.Tests.Users;
 
 /// <summary>Invites, registration, password change and admin endpoints (specs/03-api-contracts.md §2).</summary>
 public sealed class UserManagementTests : IAsyncLifetime, IDisposable

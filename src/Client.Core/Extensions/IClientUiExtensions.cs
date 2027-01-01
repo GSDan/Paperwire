@@ -1,12 +1,15 @@
-namespace RssToInstapaper.Client.Extensions;
+namespace Paperwire.Client.Extensions;
 
 /// <summary>
 /// Optional UI extension slots rendered by <c>Client.Core</c> when non-null (specs/07-extensibility.md §5.2).
-/// In the self-hosted client <see cref="UseEmailLogin"/> defaults to <see langword="false"/> and every
+/// In the self-hosted client <see cref="AppName"/> defaults to <c>"Paperwire"</c>, <see cref="AppSubtitle"/>
+/// defaults to <c>"for Instapaper"</c>, <see cref="UseEmailLogin"/> defaults to <see langword="false"/>, and every
 /// <see cref="Type"/> slot defaults to <see langword="null"/>.
 /// </summary>
 public interface IClientUiExtensions
 {
+    string AppName => "Paperwire";
+    string? AppSubtitle => "for Instapaper";
     bool UseEmailLogin => false;
     Type? MainBannerExtra => null;
     Type? NavMenuExtra => null;

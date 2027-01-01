@@ -2,9 +2,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using Microsoft.Extensions.Caching.Memory;
-using RssToInstapaper.Server.Feeds;
+using Paperwire.Server.Feeds;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 /// <summary>Outbound private-network blocking policy (specs/07-extensibility.md §4, specs/05-testing-strategy.md Module M).</summary>
 public sealed class OutboundNetworkPolicyTests

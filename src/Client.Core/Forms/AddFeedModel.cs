@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Forms;
+namespace Paperwire.Client.Forms;
 
 /// <summary>"Add feed" modal on the dashboard.</summary>
 public sealed class AddFeedModel

@@ -1,7 +1,7 @@
-using RssToInstapaper.Server.Provisioning;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Provisioning;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Provisioning;
+namespace Paperwire.Server.Tests.Provisioning;
 
 public sealed class BootstrapRequestValidatorTests
 {

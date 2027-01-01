@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 public enum BackfillUnit { Days = 1, Weeks = 2, Months = 3 }
 

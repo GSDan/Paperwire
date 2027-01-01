@@ -1,7 +1,7 @@
 using System.Data.Common;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-namespace RssToInstapaper.Server.Persistence;
+namespace Paperwire.Server.Persistence;
 
 /// <summary>
 /// Runs the required PRAGMAs every time EF Core opens a connection (specs/02-data-models.md):

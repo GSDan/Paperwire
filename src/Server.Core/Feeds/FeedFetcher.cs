@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 /// <summary>One feed entry. <see cref="Summary"/> and <see cref="ContentHtml"/> are raw; <see cref="ContentHtml"/> is null unless the feed carries full content.</summary>
 public sealed record FeedItemInfo

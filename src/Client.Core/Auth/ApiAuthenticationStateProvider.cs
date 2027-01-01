@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Components.Authorization;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Auth;
+namespace Paperwire.Client.Auth;
 
 /// <summary>
 /// Authentication state backed by <c>GET /api/auth/me</c> (specs/04-ui-ux-blazor.md). The browser never sees

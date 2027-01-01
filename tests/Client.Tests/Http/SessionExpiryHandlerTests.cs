@@ -1,9 +1,9 @@
 using System.Net;
-using RssToInstapaper.Client.Auth;
-using RssToInstapaper.Client.Http;
-using RssToInstapaper.Client.Tests.Infrastructure;
+using Paperwire.Client.Auth;
+using Paperwire.Client.Http;
+using Paperwire.Client.Tests.Infrastructure;
 
-namespace RssToInstapaper.Client.Tests.Http;
+namespace Paperwire.Client.Tests.Http;
 
 public sealed class SessionExpiryHandlerTests
 {

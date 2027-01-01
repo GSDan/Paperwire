@@ -1,8 +1,8 @@
 using System.Net;
 using Microsoft.Extensions.Caching.Memory;
-using RssToInstapaper.Server.Feeds;
+using Paperwire.Server.Feeds;
 
-namespace RssToInstapaper.Server.Tests.Feeds;
+namespace Paperwire.Server.Tests.Feeds;
 
 public sealed class FaviconServiceTests
 {

@@ -184,7 +184,7 @@
         try
         {
             _themeModule = await Js.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/RssToInstapaper.Client.Core/js/editorialTheme.js");
+                "import", "./_content/Paperwire.Client.Core/js/editorialTheme.js");
             _isDarkMode = await _themeModule.InvokeAsync<bool>("initTheme");
         }
         catch (JSException)
@@ -201,7 +201,7 @@
         try
         {
             _themeModule ??= await Js.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/RssToInstapaper.Client.Core/js/editorialTheme.js");
+                "import", "./_content/Paperwire.Client.Core/js/editorialTheme.js");
             await _themeModule.InvokeVoidAsync("applyTheme", _isDarkMode, true);
         }
         catch (JSException)

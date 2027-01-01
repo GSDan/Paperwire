@@ -1,7 +1,7 @@
 using IPNetwork = System.Net.IPNetwork;
 using Microsoft.AspNetCore.HttpOverrides;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>Settings for honouring <c>X-Forwarded-*</c> headers, bound from <c>ReverseProxy</c>.</summary>
 public sealed class ReverseProxyOptions

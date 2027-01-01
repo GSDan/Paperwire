@@ -1,6 +1,6 @@
 @page "/"
-@using RssToInstapaper.Client.Feeds
-@using RssToInstapaper.Client.Forms
+@using Paperwire.Client.Feeds
+@using Paperwire.Client.Forms
 @inject HttpClient Http
 @inject ApiAuthenticationStateProvider Auth
 @inject NavigationManager Navigation
@@ -9,7 +9,7 @@
 @inject RelativeTimeClock Clock
 @implements IDisposable
 
-<PageTitle>Dashboard - RSS to Instapaper</PageTitle>
+<PageTitle>Dashboard - @UiExtensions.AppName</PageTitle>
 
 @if (_loadFailed)
 {

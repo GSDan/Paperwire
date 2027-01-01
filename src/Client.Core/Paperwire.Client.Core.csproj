@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <RootNamespace>RssToInstapaper.Client</RootNamespace>
+    <RootNamespace>Paperwire.Client</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Shared\RssToInstapaper.Shared.csproj" />
+    <ProjectReference Include="..\Shared\Paperwire.Shared.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,9 +1,9 @@
 using System.Net;
 using System.Security.Claims;
-using RssToInstapaper.Client.Auth;
-using RssToInstapaper.Client.Tests.Infrastructure;
+using Paperwire.Client.Auth;
+using Paperwire.Client.Tests.Infrastructure;
 
-namespace RssToInstapaper.Client.Tests.Auth;
+namespace Paperwire.Client.Tests.Auth;
 
 public sealed class ApiAuthenticationStateProviderTests
 {

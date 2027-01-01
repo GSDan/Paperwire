@@ -57,6 +57,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
   - **Touch target helper (`.ei-touch`):** Enforces `min-height: 44px; min-width: 44px` on mobile/touch interactive controls.
   - **Editorial prose (`.ei-prose`):** Provides comfortable long-form reading typography (`p` at `15px` with `line-height: 1.7` in `--ei-ink`; serif `h2` at `19px` bold with `1.5rem` top margin; `1px` hairline header/footer dividers; `max-width: 42rem` measure) for `/about` and host-supplied informational pages.
   - **Initial WASM boot loader:** The pre-boot `.loading-progress` ring uses Editorial Ink tones (terracotta `#C2410C` progress arc over warm hairline track `#E7E2D8`).
+  - **Brand lockup (`Client.Core/Layout/BrandLockup.razor`):** Reusable inline component displaying the terracotta bookmark/RSS SVG icon (`.ei-brand-mark`), `IClientUiExtensions.AppName` (default `"Paperwire"`) in bold serif `.app-bar-title`, and — when non-empty — `IClientUiExtensions.AppSubtitle` (default `"for Instapaper"`) in `.ei-brand-subtitle` (`--ei-sans`, `--ei-ink-muted`, smaller font size, tight line height). Inside `.ei-topbar`, `.ei-brand-subtitle` hides at `<= 420 px` so narrow mobile top bars never crowd the theme toggle or sign-out button. Browser `<title>` in `src/Client/wwwroot/index.html` defaults to `Paperwire`, and route `<PageTitle>` elements use `UiExtensions.AppName`.
 
 ### 0.3 Theme Switching (Light Paper / Warm Dark)
 
@@ -87,7 +88,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
 
 ### First-Run Setup Wizard (`/setup`)
 - Implementation: `Pages/Setup.razor` (layout `CenteredLayout`, no navigation chrome; shared with `/login` and `/register`), `Provisioning/SetupModel.cs` (form model and rules), `Provisioning/ProvisioningState.cs` (cached status).
-- Visual layout: Centered `.ei-card` (`max-width: 28rem`) on the `--ei-bg` canvas with a serif `h1` (`"Welcome to RSS to Instapaper"`), muted subtitle, serif `"Administrator"` section heading, Editorial Ink inputs (`8px` radius), and a full-width terracotta **Finish setup** submit button (`>= 44px` height).
+- Visual layout: Centered `.ei-card` (`max-width: 28rem`) on the `--ei-bg` canvas with `<BrandLockup />`, a serif `h1` (`"Welcome to {AppName}"`, defaulting to `"Welcome to Paperwire"`), muted subtitle, serif `"Administrator"` section heading, Editorial Ink inputs (`8px` radius), and a full-width terracotta **Finish setup** submit button (`>= 44px` height).
 - Redirects automatically to `/` if instance is already provisioned (`GET /api/bootstrap/status`).
 - Form inputs:
   - Admin Username (`autocomplete="username"` — or `"Email"` when `IClientUiExtensions.UseEmailLogin` is `true`, see `07-extensibility.md` §5.2).
@@ -124,7 +125,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
   - It copies the `XSRF-TOKEN` cookie into the `X-XSRF-TOKEN` header on `POST`/`PUT`/`PATCH`/`DELETE`, and only for requests to the app's own origin. The token is never sent elsewhere.
   - It reads the cookie fresh for every request (via the `wwwroot/js/cookies.js` module) because the server rotates the token on sign-in and sign-out. Tokens are never cached in .NET memory or stored in `localStorage`.
   - If no token exists yet, it first calls `GET /api/bootstrap/status` to obtain one.
-  - A `400` with problem `type` `urn:rss-to-instapaper:antiforgery` is surfaced as an error and not retried automatically.
+  - A `400` with problem `type` `urn:paperwire:antiforgery` is surfaced as an error and not retried automatically.
 - On `401`, the client redirects to `/login`:
   - `SessionExpiryHandler` (after `AntiforgeryHandler` in the HttpClient pipeline) turns a `401` from any API call into "session ended", via the `AuthSession` signal.
   - The auth state flips to anonymous and the route view redirects to `/login?returnUrl=…`.
@@ -132,7 +133,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
 - **Navigation Shell (`MainLayout` & `NavMenu`):** The legacy left navigation drawer (`MudDrawer`) is replaced by two clean Editorial Ink navigation shells keyed at the `600 px` (`sm`) breakpoint:
   - **Desktop (`>= 600 px`, `sm+`) — Horizontal Top Navigation Bar:**
     - Single flat bar (`--ei-surface`, `1px solid var(--ei-border)` bottom border, `Elevation="0"`, `56 px` height).
-    - Left cluster: Brand link to `/` (terracotta bookmark/RSS SVG icon + bold serif `RSS to Instapaper` wordmark) followed by horizontal navigation links: **Dashboard** (`/`), **Settings** (`/settings`, signed-in only), any host-provided `IClientUiExtensions.NavMenuExtra` slot (inside `<AuthorizeView>`), **Admin** (`/admin`, `Admin` role only), and **About** (`/about`). The active destination is highlighted in `--ei-accent` semi-bold with a `2 px` terracotta bottom underline; inactive destinations use `--ei-ink-muted`.
+    - Left cluster: Brand link to `/` rendering `<BrandLockup />` (terracotta bookmark/RSS SVG icon + bold serif `AppName` wordmark + optional muted `AppSubtitle`, defaulting to **Paperwire** *for Instapaper*) followed by horizontal navigation links: **Dashboard** (`/`), **Settings** (`/settings`, signed-in only), any host-provided `IClientUiExtensions.NavMenuExtra` slot (inside `<AuthorizeView>`), **Admin** (`/admin`, `Admin` role only), and **About** (`/about`). The active destination is highlighted in `--ei-accent` semi-bold with a `2 px` terracotta bottom underline; inactive destinations use `--ei-ink-muted`.
     - Right cluster: Theme toggle icon button, signed-in user indicator (`Auth.CurrentUser?.DisplayName` falling back to the Identity username; `07-extensibility.md` §2.3) with a subtle user icon, and the **Sign out** button (`LogoutButton`).
   - **Mobile (`< 600 px`, `xs`) — Compact Top Bar + Fixed Bottom Tab Bar:**
     - **Compact top bar** (`48 px` height, `--ei-surface`, `1px` bottom `--ei-border`): Brand mark + serif title on the left (truncating cleanly if needed); right side holds the theme toggle and a touch-sized (`>= 44 × 44 px`) **Sign out** icon button (`aria-label="Sign out"`), keeping a single uncluttered row.
@@ -146,7 +147,7 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
 
 ### Login (`/login`)
 - `Pages/Login.razor`, `CenteredLayout` (`.ei-card`, `max-width: 24rem`).
-- Compact brand lockup (terracotta icon + serif `RSS to Instapaper`) above serif `h1` `"Sign in"`.
+- Compact `<BrandLockup />` (terracotta icon + serif `AppName` + optional muted `AppSubtitle`) above serif `h1` `"Sign in"`.
 - Fields: Username (`autocomplete="username"`) and Password (`autocomplete="current-password"`), both required. When `IClientUiExtensions.UseEmailLogin` is `true` (`07-extensibility.md` §5.2), the identifier field switches to `"Email"` (`InputType.Email`, `InputMode.email`, `autocomplete="email"`) with email-specific validation/error text on `/login`, `/setup`, and `/register`, keeping JSON property names unchanged.
 - Full-width terracotta primary **Sign in** button (`>= 44 px` height).
 - When a host supplies `IClientUiExtensions.LoginFooterExtra`, it renders below the submit button, above the `1px` hairline divider and centered **About & License** link to `/about`.
@@ -250,19 +251,19 @@ CSS custom properties are defined on `:root` for **Light Paper** (default) and o
   - Handles `?instapaper=connected` / `?instapaper=error&reason=…` query parameters with an inline status alert.
 - **Change password card:** (`PUT /api/user/password`) muted note explaining other signed-in devices are signed out within a few minutes, 3 masked password inputs (`current-password`, `new-password`), and terracotta **Change password** button. Server errors map onto fields (`ServerValidation`); success displays a confirmation alert and clears all password fields from memory.
 - **Host extension slot:** When a host supplies `IClientUiExtensions.SettingsExtra` (`07-extensibility.md` §5.2), it renders cleanly in the card stack.
-- **About card:** Muted description + outline **About RSS to Instapaper** button linking to `/about`.
+- **About card:** Muted description (`"Source code and license information for {AppName}."`) + outline **About {AppName}** button (default **About Paperwire**) linking to `/about`.
 
 ### About (`/about`) & Editorial Prose (`.ei-prose`)
 - `Pages/About.razor`, `[AllowAnonymous]`, reachable from `/settings`, the top/bottom navigation bar, and the **About & License** link on `/login` (satisfying AGPL-3.0 §13 remote source availability even before sign-in). Shows a muted `← Settings` back link when signed in or `← Sign in` when anonymous, followed by serif `h1` `"About"`.
 - When a host registers `IClientUiExtensions.AboutPageOverride` (`07-extensibility.md` §5.2), renders that component instead of the default cards.
 - Default view (`max-width: 42rem`) renders two flat `.ei-card` sections:
-  - **Project card:** Serif `h2` `"RSS to Instapaper"` beside a monospace `.ei-pill-outline` `Version {AppVersion}` badge, project description, copyright (`Copyright © 2026 User-First Solutions`), and terracotta **View source on GitHub** button (`https://github.com/GSDan/rss-to-instapaper-blazor`).
+  - **Project card:** Serif `h2` displaying `AppName` (default `"Paperwire"`) with optional muted `.ei-brand-subtitle` (`AppSubtitle`, default `"for Instapaper"`) beside a monospace `.ei-pill-outline` `Version {AppVersion}` badge, project description, copyright (`Copyright © 2026 User-First Solutions`), and terracotta **View source on GitHub** button (`https://github.com/GSDan/rss-to-instapaper-blazor`).
   - **License card:** Serif `h2` `"License (GNU AGPL-3.0-or-later)"`, concise summary and bullet list (freedom to run/share/modify, network-interaction source disclosure requirement, no warranty), outline **Read LICENSE.txt** & **Third-party notices** buttons, and terracotta link to the official GNU AGPL-3.0 text.
 - **Long-form reading layout (`.ei-prose`):** `Client.Core/wwwroot/css/app.css` provides the `.ei-prose` class (`max-width: 42rem`, `15px` body with `1.7` line-height, serif `h2` headings, `1px` hairline header/footer dividers) so `/about` and any host-provided documentation or informational overrides share consistent Editorial Ink reading typography.
 
 ### Register (`/register`)
 - `Pages/Register.razor`, `CenteredLayout` (`.ei-card`, `max-width: 24rem`), `[AllowAnonymous]`.
-- Compact brand lockup (terracotta icon + serif `RSS to Instapaper`), serif `h1` `"Create your account"`, muted invite subtitle.
+- Compact `<BrandLockup />` (terracotta icon + serif `AppName` + optional muted `AppSubtitle`), serif `h1` `"Create your account"`, muted invite subtitle (`"You've been invited to this {AppName} instance."`).
 - Reads the invite token from the URL fragment (`InviteLinks.TryReadToken`). Without one, shows an ochre warning alert (`"This invite link is incomplete…"`) instead of the form.
 - Fields: Username (or `"Email"` when `IClientUiExtensions.UseEmailLogin` is `true`), Password (with policy hint), Confirm password, and full-width terracotta **Create account** button.
 - Outcomes:

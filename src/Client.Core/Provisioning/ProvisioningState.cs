@@ -1,7 +1,7 @@
 using System.Net.Http.Json;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Provisioning;
+namespace Paperwire.Client.Provisioning;
 
 /// <summary>
 /// Client-side view of "has first-run setup been completed?" (specs/04-ui-ux-blazor.md).

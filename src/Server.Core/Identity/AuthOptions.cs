@@ -1,6 +1,6 @@
 using System.Net.Mail;
 
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary>Authentication options bound from <c>Security:Auth</c> (specs/07-extensibility.md §2.3).</summary>
 public sealed class AuthOptions

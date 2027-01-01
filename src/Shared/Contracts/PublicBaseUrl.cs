@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary>
 /// The externally reachable origin used to build the OAuth redirect URI (specs/01-architecture-srs.md §5.1).

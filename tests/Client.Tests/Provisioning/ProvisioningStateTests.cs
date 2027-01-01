@@ -1,8 +1,8 @@
 using System.Net;
-using RssToInstapaper.Client.Provisioning;
-using RssToInstapaper.Client.Tests.Infrastructure;
+using Paperwire.Client.Provisioning;
+using Paperwire.Client.Tests.Infrastructure;
 
-namespace RssToInstapaper.Client.Tests.Provisioning;
+namespace Paperwire.Client.Tests.Provisioning;
 
 public sealed class ProvisioningStateTests
 {

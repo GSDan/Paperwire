@@ -1,16 +1,16 @@
-using RssToInstapaper.Server;
-using RssToInstapaper.Server.Persistence;
+using Paperwire.Server;
+using Paperwire.Server.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddRssToInstapaperCore(builder.Configuration, builder.Environment);
+builder.Services.AddPaperwireCore(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 
 await app.Services.MigrateDatabaseAsync();
 
-app.UseRssToInstapaperCoreMiddleware();
-app.MapRssToInstapaperCoreEndpoints();
-app.MapRssToInstapaperFallback();
+app.UsePaperwireCoreMiddleware();
+app.MapPaperwireCoreEndpoints();
+app.MapPaperwireFallback();
 
 await app.RunAsync();
 

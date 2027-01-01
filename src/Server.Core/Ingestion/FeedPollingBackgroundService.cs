@@ -1,10 +1,10 @@
 using System.Threading.Channels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>
 /// Every tick: polls feeds that are due, pushes articles that are due, then refreshes feed health

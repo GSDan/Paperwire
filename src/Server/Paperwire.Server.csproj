@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Server.Core\Paperwire.Server.Core.csproj" />
+    <ProjectReference Include="..\Client\Paperwire.Client.csproj" />
+    <ProjectReference Include="..\Shared\Paperwire.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Paperwire.Server.Tests" />
+  </ItemGroup>
+
+</Project>

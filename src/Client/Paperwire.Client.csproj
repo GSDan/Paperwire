@@ -9,8 +9,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Client.Core\RssToInstapaper.Client.Core.csproj" />
-    <ProjectReference Include="..\Shared\RssToInstapaper.Shared.csproj" />
+    <ProjectReference Include="..\Client.Core\Paperwire.Client.Core.csproj" />
+    <ProjectReference Include="..\Shared\Paperwire.Shared.csproj" />
   </ItemGroup>
 
 </Project>

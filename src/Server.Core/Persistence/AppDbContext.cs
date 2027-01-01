@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Persistence;
+namespace Paperwire.Server.Persistence;
 
 /// <summary>EF Core schema per specs/02-data-models.md ("EF Core Configuration").</summary>
 public class AppDbContext(DbContextOptions<AppDbContext> options)

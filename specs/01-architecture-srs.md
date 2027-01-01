@@ -88,7 +88,7 @@ The browser attaches the auth cookie automatically, so every state-changing requ
 
 | Cookie | Contents | Flags |
 |---|---|---|
-| `.RssToInstapaper.Antiforgery` | Cookie token | `HttpOnly`, `SameSite=Strict`, `Secure=SameAsRequest`, `Path=/` |
+| `.Paperwire.Antiforgery` | Cookie token | `HttpOnly`, `SameSite=Strict`, `Secure=SameAsRequest`, `Path=/` |
 | `XSRF-TOKEN` | Request token (script-readable so the client can echo it) | `SameSite=Strict`, `Secure` when HTTPS, `Path=/`, **not** `HttpOnly` |
 
 - The request token is cryptographically bound to the cookie token **and** to the authenticated user's id, and both are protected by the Data Protection key ring (`/app/data/keys`). A token stolen from another session, or issued to a different user, does not validate.
@@ -102,7 +102,7 @@ The browser attaches the auth cookie automatically, so every state-changing requ
 - Every `POST`, `PUT`, `PATCH` and `DELETE` under `/api/*` requires the `X-XSRF-TOKEN` header. This includes anonymous endpoints (`/api/bootstrap`, `/api/auth/login`, `/api/auth/register-with-token`), which defends against login CSRF and instance hijacking during first run. There are no per-endpoint exemptions.
 - Enforced by `ApiAntiforgeryMiddleware`. The built-in `UseAntiforgery()` only validates form-bound endpoints, and this API is JSON-only.
 - Pipeline order: forwarded headers → security headers → provisioning gate (`428`) → authentication → authorization (`401`/`403`) → rate limiting (`429`) → anti-forgery (`400`) → endpoint (validation `400`, business logic). An expired session therefore surfaces as `401`, not as a token failure.
-- Failure: `400` `application/problem+json` with `type: "urn:rss-to-instapaper:antiforgery"`. The request has no side effects, and a warning is logged without the token value.
+- Failure: `400` `application/problem+json` with `type: "urn:paperwire:antiforgery"`. The request has no side effects, and a warning is logged without the token value.
 
 **Supporting rules:**
 - Request bodies are JSON only. Minimal-API JSON endpoints only match `application/json` requests, so a form-encoded or `text/plain` body (the only kinds an HTML form or "simple" cross-site request can send) never reaches a handler. It falls through to the `/api/{**path}` catch-all and gets `404`. This is a second barrier independent of the token.
@@ -116,7 +116,7 @@ The browser attaches the auth cookie automatically, so every state-changing requ
   ```csharp
   services.AddDataProtection()
       .PersistKeysToFileSystem(new DirectoryInfo(@"/app/data/keys"))
-      .SetApplicationName("RssToInstapaperApp");
+      .SetApplicationName("PaperwireApp");
   ```
 - Domain service `ITokenEncryptionService` encapsulates `Protect()` and `Unprotect()` operations before persisting or fetching tokens.
 

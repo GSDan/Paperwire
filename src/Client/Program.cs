@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using RssToInstapaper.Client;
+using Paperwire.Client;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-builder.Services.AddRssToInstapaperClient(new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddPaperwireClient(new Uri(builder.HostEnvironment.BaseAddress));
 
 await builder.Build().RunAsync();

@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Feeds;
+namespace Paperwire.Server.Feeds;
 
 /// <summary>Effective per-user feed limits (specs/07-extensibility.md §3.1).</summary>
 public sealed record UserFeedLimits(

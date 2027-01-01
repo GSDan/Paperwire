@@ -1,8 +1,8 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Persistence;
+using Paperwire.Server.Persistence;
 
-namespace RssToInstapaper.Server.Tests.Infrastructure;
+namespace Paperwire.Server.Tests.Infrastructure;
 
 /// <summary>
 /// An in-memory SQLite database with all migrations applied. The database lives as long as

@@ -1,6 +1,6 @@
-using RssToInstapaper.Client.Forms;
+using Paperwire.Client.Forms;
 
-namespace RssToInstapaper.Client.Tests.Forms;
+namespace Paperwire.Client.Tests.Forms;
 
 public sealed class InstapaperFormsTests
 {

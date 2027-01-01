@@ -1,9 +1,9 @@
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Mvc.Testing.Handlers;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Tests.Infrastructure;
+namespace Paperwire.Server.Tests.Infrastructure;
 
 /// <summary>
 /// An <see cref="HttpClient"/> that behaves like the WASM client: it keeps cookies and echoes the

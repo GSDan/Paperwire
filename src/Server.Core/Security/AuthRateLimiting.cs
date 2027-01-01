@@ -1,7 +1,7 @@
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 
-namespace RssToInstapaper.Server.Security;
+namespace Paperwire.Server.Security;
 
 /// <summary>Settings for <see cref="AuthRateLimiting"/>, bound from <c>Security:AuthRateLimit</c>.</summary>
 public sealed class AuthRateLimitOptions

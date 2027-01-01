@@ -1,15 +1,16 @@
 @page "/feeds/{Id:guid}"
-@using RssToInstapaper.Client.Feeds
-@using RssToInstapaper.Client.Forms
-@using RssToInstapaper.Client.Http
+@using Paperwire.Client.Feeds
+@using Paperwire.Client.Forms
+@using Paperwire.Client.Http
 @inject HttpClient Http
 @inject ApiAuthenticationStateProvider Auth
 @inject NavigationManager Navigation
 @inject ToastService Toasts
+@inject IClientUiExtensions UiExtensions
 @inject RelativeTimeClock Clock
 @implements IDisposable
 
-<PageTitle>@(_feed?.Title ?? "Feed") - RSS to Instapaper</PageTitle>
+<PageTitle>@(_feed?.Title ?? "Feed") - @UiExtensions.AppName</PageTitle>
 
 <a href="" class="ei-back-link d-inline-flex align-center gap-1 mb-3">
     <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Size="Size.Small" />

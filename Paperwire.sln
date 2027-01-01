@@ -5,21 +5,21 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Server", "src\Server\RssToInstapaper.Server.csproj", "{9516E548-4C8E-432E-B59C-721600FDA980}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Server", "src\Server\Paperwire.Server.csproj", "{9516E548-4C8E-432E-B59C-721600FDA980}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Server.Core", "src\Server.Core\RssToInstapaper.Server.Core.csproj", "{A3D41B2E-5C87-4F31-9E20-1A6D8B4C2F91}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Server.Core", "src\Server.Core\Paperwire.Server.Core.csproj", "{A3D41B2E-5C87-4F31-9E20-1A6D8B4C2F91}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Client", "src\Client\RssToInstapaper.Client.csproj", "{F46D9C9C-0AE1-407C-AD5B-704A9CEE53BB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Client", "src\Client\Paperwire.Client.csproj", "{F46D9C9C-0AE1-407C-AD5B-704A9CEE53BB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Client.Core", "src\Client.Core\RssToInstapaper.Client.Core.csproj", "{B7E29C4D-1F63-4A85-8C12-3D5E7F9A0B14}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Client.Core", "src\Client.Core\Paperwire.Client.Core.csproj", "{B7E29C4D-1F63-4A85-8C12-3D5E7F9A0B14}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Shared", "src\Shared\RssToInstapaper.Shared.csproj", "{726F90F5-02F7-4AC9-84EB-975C0FDB35FC}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Shared", "src\Shared\Paperwire.Shared.csproj", "{726F90F5-02F7-4AC9-84EB-975C0FDB35FC}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Server.Tests", "tests\Server.Tests\RssToInstapaper.Server.Tests.csproj", "{E1E605B8-6210-4FD6-AD65-153E93B7EE5C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Server.Tests", "tests\Server.Tests\Paperwire.Server.Tests.csproj", "{E1E605B8-6210-4FD6-AD65-153E93B7EE5C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RssToInstapaper.Client.Tests", "tests\Client.Tests\RssToInstapaper.Client.Tests.csproj", "{2F47EF99-7A92-4BF8-AEA4-5B2885993543}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paperwire.Client.Tests", "tests\Client.Tests\Paperwire.Client.Tests.csproj", "{2F47EF99-7A92-4BF8-AEA4-5B2885993543}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Ingestion;
+namespace Paperwire.Server.Ingestion;
 
 /// <summary>Derives <see cref="FeedSubscription.HealthStatus"/> (specs/01-architecture-srs.md §4 "Feed Health Derivation").</summary>
 public static class FeedHealth

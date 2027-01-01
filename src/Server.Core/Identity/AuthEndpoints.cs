@@ -3,13 +3,13 @@ using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using RssToInstapaper.Server.Feeds;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Security;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Server.Feeds;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Security;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Server.Identity;
+namespace Paperwire.Server.Identity;
 
 /// <summary><c>/api/auth</c> endpoints (specs/03-api-contracts.md §1, specs/01-architecture-srs.md §2).</summary>
 public static class AuthEndpoints

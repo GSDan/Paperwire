@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary><c>POST /api/invites</c> request (specs/03-api-contracts.md §2).</summary>
 public sealed record CreateInviteRequest

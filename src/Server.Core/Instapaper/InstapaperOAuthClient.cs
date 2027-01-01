@@ -2,7 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
 
-namespace RssToInstapaper.Server.Instapaper;
+namespace Paperwire.Server.Instapaper;
 
 /// <summary>Outcome of exchanging an authorization code (specs/01-architecture-srs.md §5.1 step 4).</summary>
 public sealed record InstapaperTokenResult

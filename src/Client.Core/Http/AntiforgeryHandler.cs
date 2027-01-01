@@ -1,7 +1,7 @@
 using Microsoft.JSInterop;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Http;
+namespace Paperwire.Client.Http;
 
 /// <summary>
 /// Copies the <c>XSRF-TOKEN</c> cookie into the <c>X-XSRF-TOKEN</c> header on mutating requests to the
@@ -42,7 +42,7 @@ public sealed class AntiforgeryHandler(IJSRuntime js, Uri appBaseAddress) : Dele
     {
         try
         {
-            _cookies ??= await js.InvokeAsync<IJSObjectReference>("import", cancellationToken, "./_content/RssToInstapaper.Client.Core/js/cookies.js");
+            _cookies ??= await js.InvokeAsync<IJSObjectReference>("import", cancellationToken, "./_content/Paperwire.Client.Core/js/cookies.js");
             return await _cookies.InvokeAsync<string?>("getCookie", cancellationToken, AntiforgeryContract.RequestTokenCookieName);
         }
         catch (JSException)

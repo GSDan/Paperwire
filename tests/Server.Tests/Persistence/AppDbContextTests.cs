@@ -1,10 +1,10 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using RssToInstapaper.Server.Persistence;
-using RssToInstapaper.Server.Persistence.Entities;
-using RssToInstapaper.Server.Tests.Infrastructure;
+using Paperwire.Server.Persistence;
+using Paperwire.Server.Persistence.Entities;
+using Paperwire.Server.Tests.Infrastructure;
 
-namespace RssToInstapaper.Server.Tests.Persistence;
+namespace Paperwire.Server.Tests.Persistence;
 
 public sealed class AppDbContextTests : IDisposable
 {
@@ -133,7 +133,7 @@ public sealed class AppDbContextTests : IDisposable
     [Fact]
     public async Task FileDatabase_OpensWithWalAndBusyTimeout()
     {
-        var directory = Path.Combine(Path.GetTempPath(), "rss-to-instapaper-tests", Guid.NewGuid().ToString("N"));
+        var directory = Path.Combine(Path.GetTempPath(), "paperwire-tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         try
         {

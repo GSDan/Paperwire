@@ -3,9 +3,9 @@
 ## 1. Docker Compose Configuration
 ```yaml
 services:
-  rss-to-instapaper:
-    image: gsdan/rss-to-instapaper:latest
-    container_name: rss-to-instapaper
+  paperwire:
+    image: gsdan/paperwire:latest
+    container_name: paperwire
     restart: unless-stopped
     ports:
       # HOST:CONTAINER. To serve on another port, change only the left number (e.g. "9090:8080").
@@ -62,7 +62,7 @@ None are needed for the standard setup: a reverse proxy on the same Docker netwo
 The proxy must set `X-Forwarded-Proto` (so cookies get `Secure` over HTTPS) and `X-Forwarded-For` (so rate limiting sees real client IPs). Caddy's `reverse_proxy` sets both by default; the explicit `header_up` below is kept for clarity. HSTS, if wanted, belongs on the proxy.
 ```caddyfile
 rss.home.internal {
-    reverse_proxy rss-to-instapaper:8080 {
+    reverse_proxy paperwire:8080 {
         header_up X-Forwarded-Proto {scheme}
     }
 }

@@ -5,14 +5,7 @@
 <MudLayout>
     <MudAppBar Elevation="0" Class="ei-topbar" Fixed="true">
         <a href="/" class="ei-brand-link">
-            <span class="ei-brand-mark" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    <path d="M9 11a3 3 0 0 1 3 3" />
-                    <path d="M9 8a6 6 0 0 1 6 6" />
-                </svg>
-            </span>
-            <span class="app-bar-title">RSS to Instapaper</span>
+            <BrandLockup />
         </a>
 
         <nav class="ei-topnav d-none d-sm-flex" aria-label="Primary navigation">
@@ -63,7 +56,7 @@
     </MudAppBar>
 
     <MudMainContent Class="ei-main-content">
-        <RssToInstapaper.Client.Feeds.ToastHost />
+        <Paperwire.Client.Feeds.ToastHost />
 
         <MudContainer MaxWidth="MaxWidth.Large" Class="py-4 py-sm-6 px-4 px-sm-6">
             <AuthorizeView>

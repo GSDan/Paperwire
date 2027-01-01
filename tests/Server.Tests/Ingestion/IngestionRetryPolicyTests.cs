@@ -1,7 +1,7 @@
-using RssToInstapaper.Server.Ingestion;
-using RssToInstapaper.Server.Persistence.Entities;
+using Paperwire.Server.Ingestion;
+using Paperwire.Server.Persistence.Entities;
 
-namespace RssToInstapaper.Server.Tests.Ingestion;
+namespace Paperwire.Server.Tests.Ingestion;
 
 public sealed class IngestionRetryPolicyTests
 {

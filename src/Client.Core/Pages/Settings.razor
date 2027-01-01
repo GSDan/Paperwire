@@ -1,12 +1,12 @@
 @page "/settings"
 @using System.Net
-@using RssToInstapaper.Client.Forms
-@using RssToInstapaper.Client.Http
+@using Paperwire.Client.Forms
+@using Paperwire.Client.Http
 @inject HttpClient Http
 @inject ApiAuthenticationStateProvider Auth
 @inject IClientUiExtensions UiExtensions
 
-<PageTitle>Settings - RSS to Instapaper</PageTitle>
+<PageTitle>Settings - @UiExtensions.AppName</PageTitle>
 
 <MudText Typo="Typo.h4" HtmlTag="h1" Class="ei-serif mb-4">Settings</MudText>
 
@@ -137,8 +137,8 @@
 <MudCard Elevation="0" Class="ei-card" Style="width: 100%; max-width: 36rem" aria-labelledby="about-heading">
     <MudCardContent Class="pa-5">
         <MudText Typo="Typo.h6" HtmlTag="h2" id="about-heading" Class="ei-serif mb-1">About</MudText>
-        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink-muted)">Source code and license information for RSS to Instapaper.</MudText>
-        <MudButton Variant="Variant.Outlined" DropShadow="false" Class="ei-btn-outline ei-touch" Href="about" StartIcon="@Icons.Material.Filled.Info">About RSS to Instapaper</MudButton>
+        <MudText Typo="Typo.body2" Class="mb-3" Style="color: var(--ei-ink-muted)">Source code and license information for @UiExtensions.AppName.</MudText>
+        <MudButton Variant="Variant.Outlined" DropShadow="false" Class="ei-btn-outline ei-touch" Href="about" StartIcon="@Icons.Material.Filled.Info">About @UiExtensions.AppName</MudButton>
     </MudCardContent>
 </MudCard>
 

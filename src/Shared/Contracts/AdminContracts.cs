@@ -1,4 +1,4 @@
-namespace RssToInstapaper.Shared.Contracts;
+namespace Paperwire.Shared.Contracts;
 
 /// <summary>
 /// <c>GET /api/admin/users</c> item. Deliberately carries no feed titles or URLs (tenancy isolation).

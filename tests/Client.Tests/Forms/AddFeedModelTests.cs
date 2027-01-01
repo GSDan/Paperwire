@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using RssToInstapaper.Client.Forms;
-using RssToInstapaper.Shared.Contracts;
+using Paperwire.Client.Forms;
+using Paperwire.Shared.Contracts;
 
-namespace RssToInstapaper.Client.Tests.Forms;
+namespace Paperwire.Client.Tests.Forms;
 
 public sealed class AddFeedModelTests
 {
